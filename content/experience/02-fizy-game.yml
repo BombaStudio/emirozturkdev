@@ -1,0 +1,19 @@
+company: Fizy Game
+role: Game Developer
+employmentType: Yarı zamanlı
+workModel: Hibrit
+location: Bornova, İzmir
+startDate: Ekim 2024
+endDate: Günümüz
+current: true
+order: 2
+summary: Ticari oyun projelerinde çok oyunculu (multiplayer) sistemler, oynanış mekanikleri, oyun mimarisi ve performans optimizasyonu geliştirme.
+highlights:
+  - Ticari oyun projelerinde gerçek zamanlı çok oyunculu (multiplayer) sistemlerin geliştirilmesi.
+  - Çekirdek oynanış mekanikleri ve sürdürülebilir oyun mimarisi tasarımı.
+  - Mobil ve masaüstü hedef platformlarda kare hızı ve bellek optimizasyonları.
+technologies:
+  - Gaming Industry
+  - Multiplayer Games
+  - Unity
+  - C#

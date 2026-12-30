@@ -1,0 +1,18 @@
+company: TR Animals AR Map
+role: Augmented Reality (AR) Software Developer
+employmentType: Proje Bazlı
+workModel: Uzaktan
+location: İzmir, Türkiye
+startDate: Ağustos 2023
+endDate: Nisan 2024
+current: false
+order: 6
+summary: Artırılmış gerçeklik (AR) tabanlı etkileşimli harita ve mobil deneyim modüllerinin geliştirilmesi.
+highlights:
+  - Artırılmış gerçeklik (AR) tabanlı etkileşimli harita deneyiminin yazılım modüllerinin geliştirilmesi.
+  - Mobil cihazlarda 3D içerik yerleşimi ve kullanıcı etkileşim optimizasyonu.
+technologies:
+  - Unity
+  - AR
+  - C#
+  - Mobile Development

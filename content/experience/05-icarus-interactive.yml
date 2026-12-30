@@ -1,0 +1,18 @@
+company: Icarus Interactive Entertainment
+role: Game Developer (Staj)
+employmentType: Staj
+workModel: Uzaktan
+location: İzmir, Türkiye
+startDate: Mayıs 2024
+endDate: Mayıs 2024
+current: false
+order: 5
+summary: Oyun geliştirme üretim hattı, sahne/mekanik prototipleme ve ekip içi yazılım geliştirme süreçleri.
+highlights:
+  - Oyun geliştirme üretim hattında sahne ve temel mekanik prototipleme.
+  - Ekip içi versiyon kontrolü ve çevik yazılım geliştirme süreçlerine aktif katılım.
+technologies:
+  - Unity
+  - C#
+  - Game Design
+  - Git

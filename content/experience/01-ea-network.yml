@@ -1,0 +1,20 @@
+company: EA|Network
+role: Full Stack Developer
+employmentType: Yarı zamanlı
+workModel: Hibrit
+location: Bornova, İzmir
+startDate: Eylül 2026
+endDate: Günümüz
+current: true
+order: 1
+summary: Üniversite öğrenci toplulukları için çok kiracılı (multi-tenant) web platformunun geliştirilmesi, yönetim/sponsorluk modüllerinin yönetimi ve modern mimariye geçiş çalışmaları.
+highlights:
+  - Çok kiracılı (multi-tenant) öğrenci topluluğu platformunun geliştirilmesi ve sürdürülmesi.
+  - Yönetim, etkinlik ve sponsorluk modüllerinin uçtan uca geliştirilmesi.
+  - Laravel & MySQL yapısından VPS üzerinde Supabase + Nuxt.js modern mimarisine geçiş çalışmaları.
+technologies:
+  - Laravel
+  - PHP
+  - MySQL
+  - Nuxt.js
+  - Supabase

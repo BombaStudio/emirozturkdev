@@ -1,0 +1,104 @@
+name: Emir Öztürk
+title: Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı
+location: İzmir, Türkiye
+graduationStatus: Ege Üniversitesi Fizik Bölümü (Lisans, 2021–2026)
+email: emirozturk788@gmail.com
+heroLead: Ege Üniversitesi Fizik Bölümü altyapısını full-stack web, çapraz platform mobil, yapay zekâ entegrasyonları ve oyun geliştirme pratikleriyle birleştirerek üretim odaklı dijital ürünler geliştiriyorum.
+aboutParagraphs:
+  - Ege Üniversitesi Fizik Bölümü altyapısını tam yığın (full-stack) web, çapraz platform mobil, yapay zekâ entegrasyonları ve oyun geliştirme pratikleriyle birleştiren multidisipliner bir yazılım ve oyun geliştiricisiyim.
+  - Gündüzleri hesaplamalı fizik ve moleküler dinamik simülasyonları üzerine çalışırken, yazılım tarafında üretim odaklı web platformları, mobil uygulamalar, WebGL/bağımsız oyunlar ve yapay zekâ destekli araçlar geliştiriyorum.
+  - Bugüne kadar kurumsal web sistemlerinden Google Play ve Playgama gibi oyun portallarında yayınlanan ürünlere, uluslararası hakemli bir bilimsel makaleden (MDPI Applied Nano) Rust tabanlı özel bir 2D oyun motoruna kadar geniş bir yelpazede projeler ürettim.
+techGroups:
+  - name: Web & Backend
+    description: Üretim odaklı çok kiracılı web mimarileri ve API sistemleri
+    items:
+      - Nuxt.js
+      - Vue.js
+      - TypeScript
+      - Tailwind CSS
+      - Laravel
+      - PHP
+      - React
+      - MySQL
+      - Supabase
+      - Firebase
+      - Deno Edge Functions
+  - name: Oyun & Grafik
+    description: Ticari multiplayer projeler, WebGL ve özel oyun motoru geliştirme
+    items:
+      - Unity
+      - C#
+      - Multiplayer Games
+      - Godot
+      - Rust
+      - Three.js
+      - Vite
+      - WebGL
+      - GDevelop
+  - name: Mobil & AI
+    description: Çapraz platform mobil uygulamalar ve ajan tabanlı otomasyon
+    items:
+      - React Native (Expo)
+      - Flutter
+      - Kotlin (Jetpack Compose, Room)
+      - LLM & MCP Ajan İş Akışları
+  - name: Web3 & Bilimsel Hesaplama
+    description: Akıllı sözleşmeler ve yüksek başarımlı moleküler dinamik simülasyonları
+    items:
+      - Solidity (Ethereum Sepolia)
+      - GROMACS
+      - TÜBİTAK TRUBA (HPC)
+      - Linux
+      - Docker
+      - Git
+socialLinks:
+  - label: GitHub
+    handle: '@BombaStudio'
+    url: https://github.com/BombaStudio
+    group: kod
+    note: 60 repo · 151+ yıldız · Arctic Code Vault Contributor
+  - label: LinkedIn
+    handle: emir-ozturk-dev
+    url: https://linkedin.com/in/emir-ozturk-dev
+    group: sosyal
+    note: Profesyonel profil ve iş ağı
+  - label: ORCID
+    handle: 0009-0006-8181-7320
+    url: https://orcid.org/0009-0006-8181-7320
+    group: akademik
+    note: Araştırmacı kimliği
+  - label: ResearchGate
+    handle: Emir-Ozturk
+    url: https://www.researchgate.net/scientific-contributions/Emir-Ozturk-2374053112
+    group: akademik
+    note: Akademik yayın profili
+  - label: Google Play Developer
+    handle: Emir Öztürk
+    url: https://play.google.com/store/apps/dev?id=9083417276421261563
+    group: oyun
+    note: Yayınlanan Android uygulamaları
+  - label: itch.io
+    handle: giantprogrammer
+    url: https://giantprogrammer.itch.io/
+    group: oyun
+    note: Bağımsız oyunlar ve game jam gönderimleri
+  - label: YouTube
+    handle: '@codingyourpain'
+    url: https://youtube.com/@codingyourpain
+    group: sosyal
+    note: Geliştirici içerikleri ve demolar
+  - label: X (Twitter)
+    handle: '@GiantProgrammer'
+    url: https://x.com/GiantProgrammer
+    group: sosyal
+    note: Yazılım ve oyun geliştirme notları
+  - label: Fiuby
+    handle: '@giantprogrammer'
+    url: https://fiuby.com/@giantprogrammer
+    group: oyun
+    note: Bağımsız Türkçe oyun kataloğu
+  - label: Buy Me a Coffee
+    handle: emirozturk
+    url: https://buymeacoffee.com/emirozturk
+    group: sosyal
+    note: Açık kaynak ve bağımsız projelere destek

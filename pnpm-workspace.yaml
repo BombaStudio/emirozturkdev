@@ -1,6 +1,10 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
+  esbuild: true
+  better-sqlite3: true
 onlyBuiltDependencies:
   - sharp
   - unrs-resolver
+  - esbuild
+  - better-sqlite3

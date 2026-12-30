@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# emirozturkdev
 
-## Getting Started
+Emir Öztürk'ün kişisel portfolyo sitesi. **Nuxt 4**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **@nuxt/content v3** ve self-hosted **Nuxt Studio** (`nuxt-studio`) ile geliştirilmiştir.
 
-First, run the development server:
+## Geliştirme Komutları
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
+pnpm typecheck
+pnpm build
+pnpm preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## İçerik Yönetimi (Nuxt Content v3 + Self-Hosted Nuxt Studio)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tüm içerikler `content/` klasörü altında Zod doğrulamalı şemalarla (`content.config.ts`) tutulur:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `content/profile.yml` — Kimlik, hakkımda, teknik yığın ve sosyal bağlantılar
+- `content/experience/*.yml` — İş deneyimleri
+- `content/academic/*.md` — Akademik yayın (*Applied Nano*, MDPI)
+- `content/education/*.yml` — Eğitim geçmişi
+- `content/certificates/*.yml` — Sertifikalar, ödüller ve kamplar
+- `content/projects/*.md` — Kronolojik proje kataloğu
 
-## Learn More
+Yerel geliştirme sırasında `/_studio` rotası veya `Cmd + .` kısayolu ile Nuxt Studio arayüzü açılabilir.
 
-To learn more about Next.js, take a look at the following resources:
+## Üretimde GitHub OAuth Kurulumu (3 Adım)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **GitHub OAuth App oluştur:** GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App* ekranında Authorization callback URL alanına şu adresi girin:
+   ```
+   https://emirozturkdev.vercel.app/__nuxt_studio/auth/github
+   ```
+2. **Vercel ortam değişkenlerini ekle:** Oluşan uygulama bilgilerini Vercel proje ayarlarına ekleyin (bkz. `.env.example`):
+   - `STUDIO_GITHUB_CLIENT_ID`
+   - `STUDIO_GITHUB_CLIENT_SECRET`
+   - `STUDIO_GITHUB_MODERATORS` (yetkili kullanıcı e-posta/listesi)
+3. **Yeniden dağıt (Redeploy):** Değişkenler kaydedildikten sonra yeni bir deployment tetikleyin ve `/_studio` adresinden GitHub ile giriş yapın.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testler
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm test:filter
+pnpm test:e2e
+```
