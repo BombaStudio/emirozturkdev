@@ -1,10 +1,10 @@
 ---
 title: "Geometry Shoot"
-subtitle: "Erken dönem itch.io arcade oyunu"
+subtitle: "Early itch.io arcade shooter"
 date: "2021-11"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
 techStack:
   - "Arcade"
@@ -12,9 +12,9 @@ techStack:
 monogram: "GS"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 erken dönem itch.io kataloğunda yayınlanan geometrik aksiyon/shooter oyunu."
+summary: "Geometric arcade shooter published on itch.io in 2021."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Geometry Shoot**, 2021 yılında itch.io üzerinde yayınlanan geometrik arcade/shooter oyunudur.
+**Geometry Shoot** is a geometric arcade shooter released on itch.io in 2021.

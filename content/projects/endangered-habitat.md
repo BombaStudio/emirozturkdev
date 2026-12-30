@@ -1,21 +1,21 @@
 ---
 title: "Endangered Habitat"
-subtitle: "Jamination 6 ekosistem simülasyonu/macera oyunu"
+subtitle: "Jamination 6 ecosystem simulation/adventure game"
 date: "2024-05"
 year: 2024
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
   - "Game Jam & Hackathon"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
-  - "Simülasyon"
-  - "Macera"
+  - "Simulation"
+  - "Adventure"
   - "Jamination 6"
 monogram: "EH"
-summary: "Jamination 6 ekosistem simülasyonu/macera oyunu."
+summary: "An ecosystem simulation and adventure game built for Jamination 6."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Endangered Habitat**, Jamination 6 için hazırlanan ekosistem temalı simülasyon ve macera oyunudur.
+**Endangered Habitat** is an ecosystem-themed simulation and adventure game created for Jamination 6.

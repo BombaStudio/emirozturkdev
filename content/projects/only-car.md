@@ -1,10 +1,10 @@
 ---
 title: "Only Car"
-subtitle: "Erken dönem itch.io sürüş oyunu"
+subtitle: "Early itch.io driving game"
 date: "2021-09"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
 techStack:
   - "Arcade"
@@ -12,9 +12,9 @@ techStack:
 monogram: "OC"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 erken dönem itch.io kataloğunda yayınlanan sürüş oyunu."
+summary: "Early driving game prototype published on itch.io in 2021."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Only Car**, 2021 yılında itch.io üzerinde yayınlanan erken dönem sürüş oyunu prototipidir.
+**Only Car** is an early driving game prototype released on itch.io in 2021.

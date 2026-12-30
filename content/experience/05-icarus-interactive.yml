@@ -1,16 +1,16 @@
 company: Icarus Interactive Entertainment
-role: Game Developer (Staj)
-employmentType: Staj
-workModel: Uzaktan
-location: İzmir, Türkiye
-startDate: Mayıs 2024
-endDate: Mayıs 2024
+role: Game Developer (Intern)
+employmentType: Internship
+workModel: Remote
+location: Izmir, Turkey
+startDate: May 2024
+endDate: May 2024
 current: false
 order: 5
-summary: Oyun geliştirme üretim hattı, sahne/mekanik prototipleme ve ekip içi yazılım geliştirme süreçleri.
+summary: Contributed to game production pipelines, scene/mechanic prototyping, and collaborative software development workflows.
 highlights:
-  - Oyun geliştirme üretim hattında sahne ve temel mekanik prototipleme.
-  - Ekip içi versiyon kontrolü ve çevik yazılım geliştirme süreçlerine aktif katılım.
+  - Prototyped scenes and core gameplay mechanics within the studio production pipeline.
+  - Participated in team version control and agile software development processes.
 technologies:
   - Unity
   - C#

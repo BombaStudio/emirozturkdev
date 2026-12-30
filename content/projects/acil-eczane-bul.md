@@ -1,21 +1,21 @@
 ---
 title: "Acil Eczane Bul"
-subtitle: "Laravel ve Tailwind CSS ile geliştirilen nöbetçi eczane bulucu"
+subtitle: "On-duty pharmacy finder built with Laravel and Tailwind CSS"
 date: "2025-08"
 year: 2025
 categories:
   - "Web & Full-Stack"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "Laravel"
   - "Tailwind CSS"
   - "Vercel"
   - "PHP"
 monogram: "AE"
-summary: "Laravel ve Tailwind CSS ile geliştirilip Vercel'de yayınlanan nöbetçi eczane bulucu web uygulaması."
+summary: "An on-duty pharmacy finder web app built with Laravel and Tailwind CSS and deployed on Vercel."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Acil Eczane Bul**, kullanıcıların nöbetçi eczanelere hızlıca ulaşabilmesi için Laravel ve Tailwind CSS ile geliştirilip Vercel üzerinde yayınlanan bir web uygulamasıdır.
+**Acil Eczane Bul** helps users quickly locate on-duty pharmacies, built with Laravel and Tailwind CSS and deployed on Vercel.

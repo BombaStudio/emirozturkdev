@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const appConfig = useAppConfig()
-const currentYear = new Date().getFullYear()
+const currentYear = useState('current-year', () => new Date().getFullYear())
 </script>
 
 <template>
@@ -28,7 +28,7 @@ const currentYear = new Date().getFullYear()
           to="/academic/applied-nano-md-simulations"
           class="hover:text-ink"
         >
-          Akademik Çalışma
+          Academic Work
         </NuxtLink>
       </div>
     </div>

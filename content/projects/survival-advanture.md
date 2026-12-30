@@ -1,20 +1,20 @@
 ---
 title: "Survival Advanture"
-subtitle: "Erken dönem itch.io macera ve hayatta kalma oyunu"
+subtitle: "Early itch.io survival adventure game"
 date: "2021-08"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
 techStack:
-  - "Macera"
+  - "Adventure"
   - "itch.io"
 monogram: "SA"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 erken dönem itch.io kataloğunda yayınlanan macera oyunu."
+summary: "Survival and adventure game published on itch.io in 2021."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Survival Advanture**, 2021 yılında itch.io üzerinde yayınlanan erken dönem hayatta kalma ve macera oyunudur.
+**Survival Advanture** is an early survival adventure game released on itch.io in 2021.

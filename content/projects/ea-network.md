@@ -1,12 +1,12 @@
 ---
 title: "EA|Network"
-subtitle: "Üniversite öğrenci toplulukları için çok kiracılı (multi-tenant) web platformu"
+subtitle: "Multi-tenant web platform for university student communities"
 date: "2026-12"
 year: 2026
 categories:
   - "Web & Full-Stack"
 featured: true
-status: "Aktif Geliştirme"
+status: "Active Development"
 techStack:
   - "Nuxt.js"
   - "Supabase"
@@ -17,14 +17,14 @@ monogram: "EA"
 links:
   live: "https://eanetwork.org.tr"
   github: "https://github.com/EA-Network/ea-network"
-summary: "Üniversite öğrenci toplulukları için çok kiracılı (multi-tenant) web platformu; Laravel & MySQL mimarisinden VPS üzerinde Supabase + Nuxt.js yapısına modernize ediliyor."
+summary: "A multi-tenant web platform for university student communities, currently migrating from Laravel & MySQL to Supabase + Nuxt.js on VPS."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**EA|Network**, 2021 yılında temelleri atılan ve üniversite öğrenci toplulukları için geliştirilen çok kiracılı (multi-tenant) bir web platformudur.
+**EA|Network** is a multi-tenant web platform started in 2021 for university student communities.
 
-## Mimari Modernizasyon
+## Architecture Modernization
 
-- Mevcut Laravel & MySQL altyapısı VPS üzerinde **Supabase + Nuxt.js** modern yığınına taşınmaktadır.
-- Topluluk yönetimi, etkinlik akışları ve sponsorluk modülleri tek panelden yönetilmektedir.
+- Migrating the legacy Laravel & MySQL stack to a modern **Supabase + Nuxt.js** architecture on VPS.
+- Community management, event workflows, and sponsorship modules unified in a single dashboard.

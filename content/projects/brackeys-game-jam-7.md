@@ -1,22 +1,22 @@
 ---
-title: "Brackeys Game Jam 7 Gönderimi"
-subtitle: "Uluslararası Brackeys Game Jam 7 gönderimi"
+title: "Brackeys Game Jam 7 Entry"
+subtitle: "International Brackeys Game Jam 7 submission"
 date: "2022-02"
 year: 2022
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
   - "Game Jam & Hackathon"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Brackeys Jam"
   - "Unity"
 monogram: "B7"
 links:
   jam: "https://itch.io/jam/brackeys-7/rate/1420356"
-summary: "Uluslararası Brackeys Game Jam 7 gönderimi."
+summary: "Submission created for the international Brackeys Game Jam 7."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Uluslararası **Brackeys Game Jam 7** kapsamında geliştirilen oyun gönderimidir.
+Entry developed during the international **Brackeys Game Jam 7**.

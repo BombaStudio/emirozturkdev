@@ -1,12 +1,12 @@
 ---
 title: "HEXHAVEN"
-subtitle: "Altıgen karo tabanlı ada strateji ve arcade WebGL tarayıcı oyunu"
+subtitle: "Hex-tile island strategy and arcade WebGL browser game"
 date: "2026-12-23"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: true
-status: "Yayında"
+status: "Live"
 techStack:
   - "WebGL"
   - "TypeScript"
@@ -16,15 +16,15 @@ techStack:
 monogram: "HX"
 links:
   live: "https://playgama.ai/play/egmz4pjd63nas3"
-summary: "Altıgen karo tabanlı ada strateji ve arcade WebGL tarayıcı oyunu; Kenney assetleri ve AI destekli geliştirme iş akışıyla üretilip Playgama'da yayınlandı."
+summary: "A hex-tile island strategy and arcade WebGL browser game produced with Kenney assets and an AI-assisted development workflow, published on Playgama."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**HEXHAVEN**, altıgen karo (hex-tile) tabanlı ada inşa etme stratejisini hızlı arcade oynanışıyla birleştiren bir WebGL tarayıcı oyunudur.
+**HEXHAVEN** blends hex-tile island building strategy with brisk arcade gameplay in a WebGL browser game.
 
-## Geliştirme Süreci
+## Development Process
 
-- Kenney asset kütüphanesiyle tutarlı görsel dil
-- Yapay zekâ destekli hızlı iterasyon ve prototipleme iş akışı
-- Playgama platformunda yayında
+- Cohesive visual language using Kenney asset libraries
+- Rapid iteration and prototyping with an AI-assisted workflow
+- Published live on Playgama

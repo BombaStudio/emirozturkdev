@@ -1,27 +1,31 @@
-import fs from 'node:fs'
-import path from 'node:path'
+import { queryCollection } from '@nuxt/content/server'
+import { normalizeSiteUrl } from '../../shared/utils/site'
 
-function listSlugs(subDir: string): string[] {
-  const target = path.join(process.cwd(), 'content', subDir)
-  if (!fs.existsSync(target)) return []
-  return fs
-    .readdirSync(target)
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => file.replace(/\.md$/, ''))
-    .sort()
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
 }
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
-  const baseUrl = (config.public.siteUrl || 'https://emirozturkdev.vercel.app').replace(/\/$/, '')
+  const baseUrl = normalizeSiteUrl(config.public.siteUrl)
   const today = new Date().toISOString().slice(0, 10)
+
+  const [academicItems, projectItems] = await Promise.all([
+    queryCollection(event, 'academic').select('path').all(),
+    queryCollection(event, 'projects').select('path').all(),
+  ])
 
   const urls = [
     `${baseUrl}/`,
     `${baseUrl}/projects`,
     `${baseUrl}/contact`,
-    ...listSlugs('academic').map((slug) => `${baseUrl}/academic/${slug}`),
-    ...listSlugs('projects').map((slug) => `${baseUrl}/projects/${slug}`),
+    ...academicItems.map((item) => `${baseUrl}${item.path}`).sort(),
+    ...projectItems.map((item) => `${baseUrl}${item.path}`).sort(),
   ]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -29,7 +33,7 @@ export default defineEventHandler((event) => {
 ${urls
   .map(
     (loc) => `  <url>
-    <loc>${loc}</loc>
+    <loc>${escapeXml(loc)}</loc>
     <lastmod>${today}</lastmod>
   </url>`,
   )
@@ -37,5 +41,6 @@ ${urls
 </urlset>`
 
   setResponseHeader(event, 'Content-Type', 'application/xml; charset=utf-8')
+  setResponseHeader(event, 'Cache-Control', 'public, max-age=3600, s-maxage=86400')
   return xml
 })

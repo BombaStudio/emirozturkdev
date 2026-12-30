@@ -1,13 +1,13 @@
 ---
 title: "Pike"
-subtitle: "Jamination 6 Windows macera/platformer oyunu"
+subtitle: "Jamination 6 Windows adventure/platformer game"
 date: "2024-05"
 year: 2024
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
   - "Game Jam & Hackathon"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "Windows"
   - "Platformer"
@@ -15,9 +15,9 @@ techStack:
 monogram: "PK"
 links:
   live: "https://giantprogrammer.itch.io/pike"
-summary: "Jamination 6 Windows macera/platformer oyunu."
+summary: "A Windows adventure/platformer game created for Jamination 6."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Pike**, Jamination 6 kapsamında geliştirilen Windows platformuna yönelik bir macera/platformer oyunudur.
+**Pike** is a Windows adventure/platformer developed for Jamination 6.

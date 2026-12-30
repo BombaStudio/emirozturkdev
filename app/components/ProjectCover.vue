@@ -9,10 +9,17 @@ const props = defineProps<{
 
 const imageFailed = ref(false)
 
+watch(
+  () => props.coverImage,
+  () => {
+    imageFailed.value = false
+  },
+)
+
 const displayMonogram = computed(() => {
   if (props.monogram) return props.monogram.toUpperCase()
   const words = props.title
-    .replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ\s]/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .trim()
     .split(/\s+/)
     .filter(Boolean)
@@ -20,22 +27,9 @@ const displayMonogram = computed(() => {
   return (words[0] || 'P').slice(0, 2).toUpperCase()
 })
 
-const categoryIcon = computed(() => {
-  switch (props.category) {
-    case 'Web & Full-Stack':
-      return 'lucide:globe'
-    case 'Oyun & Motor':
-      return 'lucide:gamepad-2'
-    case 'Mobil & AI':
-      return 'lucide:smartphone'
-    case 'Web3 & Blockchain':
-      return 'lucide:blocks'
-    case 'Game Jam & Hackathon':
-      return 'lucide:trophy'
-    default:
-      return 'lucide:layers'
-  }
-})
+const categoryIcon = computed(() =>
+  (props.category && CATEGORY_ICON_MAP[props.category]) || 'lucide:layers',
+)
 </script>
 
 <template>
@@ -48,6 +42,7 @@ const categoryIcon = computed(() => {
       :src="coverImage"
       :alt="title"
       loading="lazy"
+      decoding="async"
       class="h-full w-full object-cover transition-transform duration-300 ease-apple group-hover:scale-[1.02]"
       @error="imageFailed = true"
     >
@@ -56,11 +51,11 @@ const categoryIcon = computed(() => {
       class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-surface via-subtle to-canvas p-5"
     >
       <div class="flex items-center justify-between">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-border bg-canvas text-secondary">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-control border border-border bg-canvas text-secondary">
           <Icon :name="categoryIcon" class="h-4 w-4" />
         </span>
         <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
-          {{ category || 'Proje' }}
+          {{ category || 'Project' }}
         </span>
       </div>
 

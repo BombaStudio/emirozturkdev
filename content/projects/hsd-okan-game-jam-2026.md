@@ -1,20 +1,20 @@
 ---
 title: "Huawei Student Developers Okan Game Jam"
-subtitle: "Tech İstanbul Kayışdağı yüz yüze game jam üretimi"
+subtitle: "On-site game jam entry at Tech Istanbul Kayışdağı"
 date: "2026-05"
 year: 2026
 categories:
   - "Game Jam & Hackathon"
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Game Jam"
-  - "Prototipleme"
+  - "Prototyping"
 monogram: "HO"
-summary: "Tech İstanbul Kayışdağı yüz yüze game jam üretimi."
+summary: "On-site game jam project created at Tech Istanbul Kayışdağı."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Tech İstanbul Kayışdağı'nda yüz yüze düzenlenen Huawei Student Developers Okan Game Jam etkinliğinde geliştirilen oyun çalışmasıdır.
+Game entry developed during the in-person Huawei Student Developers Okan Game Jam at Tech Istanbul Kayışdağı.

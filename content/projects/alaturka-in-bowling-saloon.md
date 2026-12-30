@@ -1,12 +1,12 @@
 ---
 title: "Alaturka in Bowling Saloon"
-subtitle: "Mizahi konseptli indirilebilir Windows oyunu"
+subtitle: "Comedic downloadable Windows bowling game"
 date: "2023-03"
 year: 2023
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "Windows"
   - "Arcade"
@@ -14,9 +14,9 @@ techStack:
 monogram: "AB"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "Mizahi konseptli indirilebilir Windows oyunu."
+summary: "A comedic downloadable Windows game blending local humor with bowling mechanics."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Alaturka in Bowling Saloon**, yerel mizah unsurlarını bowling mekanikleriyle harmanlayan indirilebilir bir Windows oyunudur.
+**Alaturka in Bowling Saloon** is a downloadable Windows game combining lighthearted local humor with arcade bowling mechanics.

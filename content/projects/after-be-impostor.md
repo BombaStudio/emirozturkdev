@@ -1,21 +1,21 @@
 ---
 title: "After Be Impostor"
-subtitle: "Meteor yağmurundan kaçış temalı aksiyon oyunu"
+subtitle: "Meteor-shower evasion action game"
 date: "2022-01"
 year: 2022
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
-  - "Aksiyon"
+  - "Action"
   - "itch.io"
 monogram: "AI"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "Meteor yağmurundan kaçış temalı aksiyon oyunu."
+summary: "An action game centered on dodging incoming meteor showers."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**After Be Impostor**, meteor yağmurundan kaçış temalı hızlı bir aksiyon oyunudur.
+**After Be Impostor** is a fast-paced action game about surviving a relentless meteor shower.

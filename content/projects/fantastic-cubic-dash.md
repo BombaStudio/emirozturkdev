@@ -1,20 +1,20 @@
 ---
 title: "Fantastic Cubic Dash"
-subtitle: "GameMonetize üzerinde yayınlanan sonsuz koşu tarayıcı oyunu"
+subtitle: "Endless runner browser game published on GameMonetize"
 date: "2025-05"
 year: 2025
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "HTML5"
   - "WebGL"
   - "GameMonetize"
 monogram: "FC"
-summary: "GameMonetize üzerinde yayınlanan sonsuz koşu tarayıcı oyunu."
+summary: "An endless runner browser game published on GameMonetize."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Fantastic Cubic Dash**, GameMonetize platformunda yayınlanan hızlı tempolu bir sonsuz koşu (endless runner) tarayıcı oyunudur.
+**Fantastic Cubic Dash** is a fast-paced endless runner browser game published on GameMonetize.

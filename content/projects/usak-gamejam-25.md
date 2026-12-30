@@ -1,20 +1,20 @@
 ---
 title: "Uşak GameJam '25"
-subtitle: "Uşak Üniversitesi 48 saatlik oyun geliştirme maratonu projesi"
+subtitle: "48-hour game development marathon project at Uşak University"
 date: "2025-05"
 year: 2025
 categories:
   - "Game Jam & Hackathon"
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Game Jam"
   - "Unity"
 monogram: "U5"
-summary: "Uşak Üniversitesi 48 saatlik oyun geliştirme maratonu projesi."
+summary: "48-hour game development marathon entry at Uşak University."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Uşak Üniversitesi'nde gerçekleştirilen 48 saatlik oyun geliştirme maratonunda ortaya çıkarılan oyundur.
+Game built during Uşak University's 48-hour game development marathon.

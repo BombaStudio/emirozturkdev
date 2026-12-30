@@ -1,21 +1,21 @@
 ---
 title: "Flappy Pipe Master"
-subtitle: "Godot ve AdMob ile ters mekanikli mobil oyun"
+subtitle: "Reverse-mechanic mobile game built with Godot and AdMob"
 date: "2025-08"
 year: 2025
 categories:
-  - "Oyun & Motor"
-  - "Mobil & AI"
+  - "Games & Engine"
+  - "Mobile & AI"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Godot"
   - "AdMob"
-  - "Mobil Oyun"
+  - "Mobile Game"
 monogram: "FP"
-summary: "Godot ve AdMob entegrasyonu ile geliştirilen ters mekanikli (boru kontrolü) mobil oyun."
+summary: "A reverse-mechanic (pipe-control) mobile game built with Godot and AdMob integration."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Flappy Pipe Master**, klasik arcade formülünü tersine çevirerek oyuncunun boruları kontrol ettiği, Godot ve AdMob entegrasyonuyla geliştirilen bir mobil oyundur.
+**Flappy Pipe Master** flips the classic arcade formula by putting the player in control of the pipes, built with Godot and integrated with AdMob.

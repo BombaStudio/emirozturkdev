@@ -1,17 +1,17 @@
-company: Bağımsız Freelance Yazılım & Oyun Geliştirici
-role: Full-Stack, Mobil & Oyun Geliştirici
+company: Independent Freelance Software & Game Developer
+role: Full-Stack, Mobile & Game Developer
 employmentType: Freelance
-workModel: Uzaktan
-location: İzmir, Türkiye
+workModel: Remote
+location: Izmir, Turkey
 startDate: '2023'
-endDate: Günümüz
+endDate: Present
 current: true
 order: 4
-summary: Fiverr ve doğrudan müşteri işbirlikleriyle uçtan uca web uygulamaları (Laravel, Vue/Nuxt, React, Supabase), mobil uygulamalar ve WebGL/indie oyun çözümleri geliştirme.
+summary: Delivering end-to-end web applications (Laravel, Vue/Nuxt, React, Supabase), mobile apps, and WebGL/indie game solutions via Fiverr and direct client partnerships.
 highlights:
-  - Kurumsal ve bireysel müşteriler için uçtan uca web platformları geliştirme.
-  - Çapraz platform mobil uygulamalar ve tarayıcı tabanlı WebGL/HTML5 oyun üretimi.
-  - Gereksinim analizinden canlıya alma ve bakım aşamalarına kadar bağımsız ürün yönetimi.
+  - Delivering end-to-end web platforms for corporate and independent clients.
+  - Building cross-platform mobile apps and browser-based WebGL/HTML5 games.
+  - Managing product delivery independently from requirements through deployment and maintenance.
 technologies:
   - Laravel
   - Vue.js

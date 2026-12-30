@@ -4,58 +4,86 @@ const router = useRouter()
 const config = useRuntimeConfig()
 
 const { data: projects } = await useAsyncData('projects-catalog', () =>
-  queryCollection('projects').all(),
+  queryCollection('projects')
+    .select('id', 'path', 'title', 'subtitle', 'summary', 'date', 'year', 'categories', 'featured', 'techStack', 'coverImage', 'monogram')
+    .all(),
 )
 
-const selectedCategory = ref<string>(slugToCategory(typeof route.query.category === 'string' ? route.query.category : undefined))
+const selectedCategory = ref<CategoryFilter>(
+  slugToCategory(typeof route.query.category === 'string' ? route.query.category : undefined),
+)
 const searchQuery = ref<string>(typeof route.query.q === 'string' ? route.query.q : '')
 const featuredOnly = ref<boolean>(route.query.featured === '1')
 
-const allItems = computed(() => projects.value || [])
-const counts = computed(() => countByCategory(allItems.value))
+const categoryPills: Array<{ label: CategoryFilter; slug: string }> = [
+  { label: 'All', slug: 'all' },
+  ...CATEGORY_OPTIONS,
+]
+
+const sortedItems = computed(() => sortProjectsChronologically(projects.value || []))
+
+const searchHaystacks = computed(() => {
+  const map = new Map<(typeof sortedItems.value)[number], string>()
+  for (const item of sortedItems.value) {
+    map.set(item, buildSearchHaystack(item))
+  }
+  return map
+})
+
+const counts = computed(() => countByCategory(sortedItems.value))
 
 const filteredItems = computed(() =>
-  filterProjects(allItems.value, {
-    category: selectedCategory.value,
-    query: searchQuery.value,
-    featuredOnly: featuredOnly.value,
-  }),
+  filterProjects(
+    sortedItems.value,
+    {
+      category: selectedCategory.value,
+      query: searchQuery.value,
+      featuredOnly: featuredOnly.value,
+    },
+    searchHaystacks.value,
+  ),
 )
 
 const yearGroups = computed(() => groupProjectsByYear(filteredItems.value))
 
+let queryTimer: ReturnType<typeof setTimeout> | null = null
+
 function syncUrl() {
   const query: Record<string, string> = {}
-  if (selectedCategory.value !== 'Tümü') query.category = categoryToSlug(selectedCategory.value)
+  if (selectedCategory.value !== 'All') query.category = categoryToSlug(selectedCategory.value)
   if (searchQuery.value.trim()) query.q = searchQuery.value.trim()
   if (featuredOnly.value) query.featured = '1'
   router.replace({ query })
 }
 
-watch([selectedCategory, searchQuery, featuredOnly], syncUrl)
+watch([selectedCategory, featuredOnly], syncUrl)
+watch(searchQuery, () => {
+  if (queryTimer) clearTimeout(queryTimer)
+  queryTimer = setTimeout(syncUrl, 200)
+})
 
-function selectCategory(label: string) {
-  selectedCategory.value = label
-}
+onBeforeUnmount(() => {
+  if (queryTimer) clearTimeout(queryTimer)
+})
 
 function resetFilters() {
-  selectedCategory.value = 'Tümü'
+  selectedCategory.value = 'All'
   searchQuery.value = ''
   featuredOnly.value = false
 }
 
-const siteUrl = computed(() => (config.public.siteUrl || 'https://emirozturkdev.vercel.app').replace(/\/$/, ''))
+const hasActiveFilters = computed(
+  () => selectedCategory.value !== 'All' || Boolean(searchQuery.value.trim()) || featuredOnly.value,
+)
+
+const siteUrl = computed(() => normalizeSiteUrl(config.public.siteUrl))
 
 useSeoMeta({
-  title: 'Projelerim — Emir Öztürk',
-  description: 'Web, mobil, yapay zekâ, Web3 ve oyun geliştirme alanlarında kronolojik proje kataloğu.',
-  ogTitle: 'Projelerim — Emir Öztürk',
-  ogDescription: 'Kronolojik sıralı, kategori filtreli proje kataloğu.',
+  title: 'Projects — Emir Öztürk',
+  description: 'Chronological catalog of web, mobile, AI, Web3, and game development projects.',
+  ogTitle: 'Projects — Emir Öztürk',
+  ogDescription: 'Chronological, filterable project archive.',
   ogUrl: () => `${siteUrl.value}/projects`,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl.value}/projects` }],
 })
 </script>
 
@@ -64,47 +92,33 @@ useHead({
     <div class="editorial-container">
       <!-- Header -->
       <header class="max-w-2xl">
-        <p class="eyebrow">Katalog · {{ allItems.length }} Proje</p>
+        <p class="eyebrow">Catalog · {{ sortedItems.length }} Projects</p>
         <h1 class="mt-3 text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
-          Projelerim
+          Projects
         </h1>
         <p class="mt-3 text-base leading-[1.7] text-secondary">
-          Web platformları, yayınlanmış tarayıcı ve mobil oyunlar, yapay zekâ araçları, Rust tabanlı oyun motoru ve game jam gönderimlerinin kronolojik arşivi.
+          A chronological archive of web platforms, published browser and mobile games, AI tools, a Rust-based game engine, and game jam entries.
         </p>
       </header>
 
       <!-- Filter Toolbar -->
-      <section class="mt-10 space-y-4 rounded-2xl border border-border bg-subtle p-4 md:p-5" aria-label="Proje filtreleri">
+      <section class="mt-10 space-y-4 rounded-2xl border border-border bg-subtle p-4 md:p-5" aria-label="Project filters">
         <!-- Category Pills -->
         <div class="flex flex-wrap items-center gap-2">
           <button
+            v-for="pill in categoryPills"
+            :key="pill.slug"
             type="button"
             class="rounded-full border px-3.5 py-1.5 text-xs font-medium pressable"
             :class="
-              selectedCategory === 'Tümü'
+              selectedCategory === pill.label
                 ? 'border-action bg-action text-white'
                 : 'border-border bg-canvas text-secondary hover:bg-surface hover:text-ink'
             "
-            @click="selectCategory('Tümü')"
+            @click="selectedCategory = pill.label"
           >
-            Tümü
-            <span class="ml-1.5 font-mono opacity-80">{{ counts['Tümü'] || 0 }}</span>
-          </button>
-
-          <button
-            v-for="option in CATEGORY_OPTIONS"
-            :key="option.slug"
-            type="button"
-            class="rounded-full border px-3.5 py-1.5 text-xs font-medium pressable"
-            :class="
-              selectedCategory === option.label
-                ? 'border-action bg-action text-white'
-                : 'border-border bg-canvas text-secondary hover:bg-surface hover:text-ink'
-            "
-            @click="selectCategory(option.label)"
-          >
-            {{ option.label }}
-            <span class="ml-1.5 font-mono opacity-80">{{ counts[option.label] || 0 }}</span>
+            {{ pill.label }}
+            <span class="ml-1.5 font-mono opacity-80">{{ counts[pill.label] || 0 }}</span>
           </button>
         </div>
 
@@ -118,15 +132,15 @@ useHead({
             <input
               v-model="searchQuery"
               type="search"
-              placeholder="Proje adı, teknoloji veya özet ara..."
-              aria-label="Proje ara"
-              class="w-full rounded-[10px] border border-border bg-canvas py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-muted focus:border-action focus:outline-none"
+              placeholder="Search by project name, technology, or summary..."
+              aria-label="Search projects"
+              class="w-full rounded-control border border-border bg-canvas py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-muted focus:border-action focus:outline-none"
             >
           </div>
 
           <button
             type="button"
-            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border px-4 py-2.5 text-xs font-medium pressable"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-xs font-medium pressable"
             :class="
               featuredOnly
                 ? 'border-action bg-action text-white'
@@ -136,23 +150,23 @@ useHead({
             @click="featuredOnly = !featuredOnly"
           >
             <Icon name="lucide:star" class="h-3.5 w-3.5" />
-            Öne Çıkanlar
+            Featured
           </button>
 
           <button
-            v-if="selectedCategory !== 'Tümü' || searchQuery || featuredOnly"
+            v-if="hasActiveFilters"
             type="button"
             class="btn-ghost shrink-0 text-xs"
             @click="resetFilters"
           >
-            Temizle
+            Clear
           </button>
         </div>
       </section>
 
       <!-- Results Count -->
       <p class="mt-6 font-mono text-xs text-muted">
-        {{ filteredItems.length }} proje listeleniyor
+        Showing {{ filteredItems.length }} {{ filteredItems.length === 1 ? 'project' : 'projects' }}
       </p>
 
       <!-- Chronological Year Groups -->
@@ -164,7 +178,7 @@ useHead({
             </h2>
             <div class="h-px flex-1 bg-border" />
             <span class="font-mono text-xs text-muted">
-              {{ group.projects.length }} çalışma
+              {{ group.projects.length }} {{ group.projects.length === 1 ? 'project' : 'projects' }}
             </span>
           </div>
 
@@ -190,7 +204,7 @@ useHead({
                     v-if="project.featured"
                     class="rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-secondary"
                   >
-                    Öne Çıkan
+                    Featured
                   </span>
                 </div>
 
@@ -222,13 +236,13 @@ useHead({
         class="mt-12 rounded-2xl border border-border bg-subtle px-6 py-16 text-center"
       >
         <p class="text-base font-semibold text-ink">
-          Filtreyle eşleşen proje bulunamadı
+          No projects match your filters
         </p>
         <p class="mt-2 text-sm text-muted">
-          Farklı bir kategori veya arama terimi deneyebilirsiniz.
+          Try selecting another category or clearing your search query.
         </p>
         <button type="button" class="btn-secondary mt-6" @click="resetFilters">
-          Filtreleri Sıfırla
+          Reset Filters
         </button>
       </div>
     </div>

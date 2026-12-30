@@ -1,12 +1,12 @@
 ---
 title: "CoupleTest"
-subtitle: "AI destekli kişiselleştirilmiş çiftler quiz mobil uygulaması"
+subtitle: "AI-powered personalized couples quiz mobile app"
 date: "2026-07"
 year: 2026
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: true
-status: "Aktif"
+status: "Active"
 techStack:
   - "React Native"
   - "Expo"
@@ -17,15 +17,15 @@ techStack:
 monogram: "CT"
 links:
   github: "https://github.com/BombaStudio/CoupleTest"
-summary: "React Native (Expo), TypeScript, Supabase, Deno Edge Functions ve Bun ile geliştirilen AI destekli kişiselleştirilmiş çiftler quiz uygulaması."
+summary: "A personalized AI-powered couples quiz app built with React Native (Expo), TypeScript, Supabase, Deno Edge Functions, and Bun."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**CoupleTest**, çiftlere yönelik yapay zekâ destekli kişiselleştirilmiş soru ve uyum testleri sunan çapraz platform mobil uygulamadır.
+**CoupleTest** is a cross-platform mobile app offering AI-generated personalized questions and compatibility quizzes for couples.
 
-## Teknoloji Yığını
+## Tech Stack
 
 - React Native (Expo) & TypeScript
-- Supabase veritabanı ve kimlik doğrulama
-- Deno Edge Functions & Bun çalışma ortamı
+- Supabase database and authentication
+- Deno Edge Functions & Bun runtime

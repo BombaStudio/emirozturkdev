@@ -1,20 +1,20 @@
 ---
 title: "Uşak GameJam '26"
-subtitle: "Uşak Üniversitesi game jam projesi"
+subtitle: "Uşak University game jam project"
 date: "2026-05"
 year: 2026
 categories:
   - "Game Jam & Hackathon"
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Game Jam"
   - "Unity"
 monogram: "U6"
-summary: "Uşak Üniversitesi game jam projesi."
+summary: "Game jam project built for Uşak University's Uşak GameJam '26."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Uşak Üniversitesi tarafından düzenlenen Uşak GameJam '26 etkinliğinde geliştirilen oyun projesidir.
+Game project created during Uşak GameJam '26 hosted by Uşak University.

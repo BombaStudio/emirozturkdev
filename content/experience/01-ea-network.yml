@@ -1,17 +1,17 @@
 company: EA|Network
 role: Full Stack Developer
-employmentType: Yarı zamanlı
-workModel: Hibrit
-location: Bornova, İzmir
-startDate: Eylül 2026
-endDate: Günümüz
+employmentType: Part-time
+workModel: Hybrid
+location: Bornova, Izmir
+startDate: Sep 2026
+endDate: Present
 current: true
 order: 1
-summary: Üniversite öğrenci toplulukları için çok kiracılı (multi-tenant) web platformunun geliştirilmesi, yönetim/sponsorluk modüllerinin yönetimi ve modern mimariye geçiş çalışmaları.
+summary: Developing a multi-tenant web platform for university student communities, maintaining management and sponsorship modules, and leading modernization efforts.
 highlights:
-  - Çok kiracılı (multi-tenant) öğrenci topluluğu platformunun geliştirilmesi ve sürdürülmesi.
-  - Yönetim, etkinlik ve sponsorluk modüllerinin uçtan uca geliştirilmesi.
-  - Laravel & MySQL yapısından VPS üzerinde Supabase + Nuxt.js modern mimarisine geçiş çalışmaları.
+  - Developing and maintaining a multi-tenant student community platform.
+  - Building end-to-end management, event, and sponsorship modules.
+  - Migrating the legacy Laravel & MySQL architecture to a modern Supabase + Nuxt.js stack on VPS.
 technologies:
   - Laravel
   - PHP

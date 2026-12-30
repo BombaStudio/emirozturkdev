@@ -1,28 +1,28 @@
 ---
 title: "TaskRouter MCP"
-subtitle: "Programlama görevlerini uzman AI alt ajanlarına yönlendiren MCP sunucusu"
+subtitle: "MCP server routing coding tasks to specialized AI subagents"
 date: "2026-12"
 year: 2026
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
   - "Web & Full-Stack"
 featured: true
-status: "Yayında"
+status: "Live"
 techStack:
   - "MCP"
   - "TypeScript"
   - "Apify"
   - "LLM Agents"
 monogram: "TR"
-summary: "Apify üzerinde barındırılan, programlama görevlerini düşük maliyetli uzman AI alt ajanlarına yönlendiren Model Context Protocol (MCP) sunucusu."
+summary: "A Model Context Protocol (MCP) server hosted on Apify that routes programming tasks to cost-efficient specialized AI subagents."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**TaskRouter MCP**, karmaşık yazılım geliştirme görevlerini analiz edip daha düşük maliyetli ve uzmanlaşmış yapay zekâ alt ajanlarına yönlendiren bir Model Context Protocol (MCP) sunucusudur.
+**TaskRouter MCP** is a Model Context Protocol (MCP) server that analyzes software engineering tasks and delegates them to cost-efficient, specialized AI subagents.
 
-## Öne Çıkan Özellikler
+## Key Features
 
-- Apify altyapısı üzerinde barındırılan uzak MCP sunucusu
-- Maliyet ve görev karmaşıklığına göre dinamik ajan yönlendirme
-- Modern kodlama asistanlarıyla doğrudan entegrasyon
+- Remote MCP server hosted on Apify infrastructure
+- Dynamic agent routing based on cost and task complexity
+- Direct integration with modern coding assistants

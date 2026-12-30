@@ -1,20 +1,20 @@
 ---
 title: "PARAYSENUR"
-subtitle: "Termal görüntülemeli tarım dronu girişimi mobil prototipi"
+subtitle: "Mobile prototype for a thermal-imaging agricultural drone startup"
 date: "2025-04"
 year: 2025
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: false
-status: "Prototip"
+status: "Prototype"
 techStack:
   - "React Native"
   - "Expo"
-  - "Termal Görüntüleme"
+  - "Thermal Imaging"
 monogram: "PY"
-summary: "React Native & Expo ile termal görüntülemeli tarım ilacı tespiti yapan tarım dronu girişimi mobil prototipi."
+summary: "A React Native & Expo mobile prototype for an agri-drone startup detecting pesticides via thermal imaging."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**PARAYSENUR**, termal görüntüleme verilerini kullanarak tarım ilacı tespiti yapmayı hedefleyen bir tarım dronu girişimi için React Native & Expo ile geliştirilmiş mobil prototiptir.
+**PARAYSENUR** is a React Native & Expo mobile prototype created for an agricultural drone startup leveraging thermal imagery for pesticide detection.

@@ -1,21 +1,21 @@
 ---
 title: "Labyrinth Home"
-subtitle: "Cam labirent temalı ticari ($1) bulmaca oyunu"
+subtitle: "Commercial ($1) glass-labyrinth puzzle game"
 date: "2023-01"
 year: 2023
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
-  - "Bulmaca"
+  - "Puzzle"
   - "itch.io"
 monogram: "LH"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "Cam labirent temalı ticari ($1) bulmaca oyunu."
+summary: "A commercial ($1) puzzle game set inside a glass labyrinth."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Labyrinth Home**, cam labirent estetiğine sahip ticari ($1) bir bulmaca oyunudur.
+**Labyrinth Home** is a commercial ($1) puzzle game featuring a glass-labyrinth aesthetic.

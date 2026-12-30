@@ -1,22 +1,22 @@
 company: EDUJI Araştırma Geliştirme Yazılım Tasarım ve Danışmanlık A.Ş.
 role: Full Stack Developer
-employmentType: Yarı zamanlı
-workModel: Ofiste
-location: Bornova, İzmir
-startDate: Kasım 2025
-endDate: Temmuz 2026
+employmentType: Part-time
+workModel: On-site
+location: Bornova, Izmir
+startDate: Nov 2025
+endDate: Jul 2026
 current: false
 order: 3
-summary: Kurumsal web uygulamaları ve B2B yönetim paneli bileşenleri geliştirme; Laravel tabanlı e-fatura ve BigBlueButton entegrasyonları. (9 ay; öncesinde Ağustos 2025'te aynı kurumda staj/ilk dönem deneyimi.)
+summary: Built corporate web applications and B2B admin dashboard components, including Laravel-based e-invoice and BigBlueButton integrations. (9 months; preceded by an internship/initial stint at the same organization in Aug 2025.)
 highlights:
-  - Kurumsal web uygulamaları ve B2B yönetim paneli bileşenlerinin geliştirilmesi.
-  - Laravel tabanlı e-fatura otomasyonu ve BigBlueButton canlı sınıf entegrasyonları.
-  - Ağustos 2025'teki ilk dönem/staj deneyiminin ardından yarı zamanlı görev kapsamında 9 ay aktif katkı.
+  - Developed corporate web applications and B2B management dashboard components.
+  - Built Laravel-based e-invoicing automation and BigBlueButton virtual classroom integrations.
+  - Contributed for 9 months part-time following an initial internship stint in August 2025.
 technologies:
   - Site Development
   - JavaScript
   - Laravel
   - PHP
   - B2B Dashboard
-  - E-Fatura
+  - E-Invoice
   - BigBlueButton

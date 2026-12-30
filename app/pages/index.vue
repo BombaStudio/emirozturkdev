@@ -1,49 +1,65 @@
 <script setup lang="ts">
-const { show: showToast } = useToast()
+const { copy } = useToast()
 const config = useRuntimeConfig()
 
-const { data: profile } = await useAsyncData('profile', () =>
-  queryCollection('profile').first(),
-)
-const { data: experiences } = await useAsyncData('experiences', () =>
-  queryCollection('experience').order('order', 'ASC').all(),
-)
-const { data: academicPaper } = await useAsyncData('academic-home', () =>
-  queryCollection('academic').first(),
-)
-const { data: educationList } = await useAsyncData('education', () =>
-  queryCollection('education').order('order', 'ASC').all(),
-)
-const { data: certificates } = await useAsyncData('certificates', () =>
-  queryCollection('certificates').order('order', 'ASC').all(),
-)
-const { data: allProjects } = await useAsyncData('featured-projects-home', () =>
-  queryCollection('projects').all(),
+const [
+  { data: profile },
+  { data: experiences },
+  { data: academicPaper },
+  { data: educationList },
+  { data: certificates },
+  { data: featuredPool },
+  { data: projectCount },
+] = await Promise.all([
+  useAsyncData('profile', () => queryCollection('profile').first()),
+  useAsyncData('experiences', () => queryCollection('experience').order('order', 'ASC').all()),
+  useAsyncData('academic-home', () =>
+    queryCollection('academic')
+      .select(
+        'path',
+        'title',
+        'journal',
+        'citation',
+        'publishedDate',
+        'accessLabel',
+        'doi',
+        'mdpiUrl',
+        'methodTags',
+        'methodSummary',
+        'findingsSummary',
+      )
+      .first(),
+  ),
+  useAsyncData('education', () => queryCollection('education').order('order', 'ASC').all()),
+  useAsyncData('certificates', () => queryCollection('certificates').order('order', 'ASC').all()),
+  useAsyncData('projects-featured', () =>
+    queryCollection('projects')
+      .where('featured', '=', true)
+      .select('id', 'path', 'title', 'subtitle', 'summary', 'date', 'year', 'categories', 'coverImage', 'monogram', 'techStack', 'featured')
+      .all(),
+  ),
+  useAsyncData('projects-count', () => queryCollection('projects').count()),
+])
+
+const featuredProjects = computed(() =>
+  sortProjectsChronologically(featuredPool.value || []).slice(0, 4),
 )
 
-const featuredProjects = computed(() => {
-  const list = allProjects.value || []
-  return sortProjectsChronologically(list)
-    .filter((p) => p.featured)
-    .slice(0, 4)
-})
-
-const siteUrl = computed(() => (config.public.siteUrl || 'https://emirozturkdev.vercel.app').replace(/\/$/, ''))
+const siteUrl = computed(() => normalizeSiteUrl(config.public.siteUrl))
 
 useSeoMeta({
-  title: 'Emir Öztürk — Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı',
+  title: 'Emir Öztürk — Full-Stack Web, Mobile & Game Developer · Physics Researcher',
   description: () =>
     profile.value?.heroLead ||
-    'Ege Üniversitesi Fizik Bölümü altyapısını full-stack web, mobil, yapay zekâ ve oyun geliştirme ile birleştiren Emir Öztürk portfolyosu.',
-  ogTitle: 'Emir Öztürk — Portfolyo',
+    'Portfolio of Emir Öztürk — combining a physics background at Ege University with full-stack web, mobile, AI, and game development.',
+  ogTitle: 'Emir Öztürk — Portfolio',
   ogDescription: () =>
     profile.value?.heroLead ||
-    'Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı',
+    'Full-Stack Web, Mobile & Game Developer · Physics Researcher',
   ogUrl: () => `${siteUrl.value}/`,
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl.value}/` }],
   script: [
     {
       type: 'application/ld+json',
@@ -52,17 +68,17 @@ useHead({
           '@context': 'https://schema.org',
           '@type': 'Person',
           name: profile.value?.name || 'Emir Öztürk',
-          jobTitle: profile.value?.title || 'Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı',
+          jobTitle: profile.value?.title || 'Full-Stack Web, Mobile & Game Developer · Physics Researcher',
           url: siteUrl.value,
           email: profile.value?.email ? `mailto:${profile.value.email}` : undefined,
           address: {
             '@type': 'PostalAddress',
-            addressLocality: 'İzmir',
+            addressLocality: 'Izmir',
             addressCountry: 'TR',
           },
           alumniOf: {
             '@type': 'CollegeOrUniversity',
-            name: 'Ege Üniversitesi',
+            name: 'Ege University',
           },
           sameAs: (profile.value?.socialLinks || []).map((l) => l.url),
         }),
@@ -71,39 +87,32 @@ useHead({
   ],
 })
 
-async function copyText(value: string, label: string) {
-  try {
-    await navigator.clipboard.writeText(value)
-    showToast(`${label} kopyalandı`)
-  }
-  catch {
-    showToast(`${label} kopyalanamadı`)
-  }
+const SOCIAL_ICON_MAP: Record<string, string> = {
+  github: 'lucide:github',
+  linkedin: 'lucide:linkedin',
+  orcid: 'lucide:book-open',
+  researchgate: 'lucide:flask-conical',
+  'google play developer': 'lucide:smartphone',
+  'itch.io': 'lucide:gamepad-2',
+  youtube: 'lucide:youtube',
+  'x (twitter)': 'lucide:at-sign',
+  fiuby: 'lucide:joystick',
+  'buy me a coffee': 'lucide:coffee',
 }
 
-function socialIcon(label: string) {
-  const key = label.toLowerCase()
-  if (key.includes('github')) return 'lucide:github'
-  if (key.includes('linkedin')) return 'lucide:linkedin'
-  if (key.includes('orcid')) return 'lucide:book-open'
-  if (key.includes('researchgate')) return 'lucide:flask-conical'
-  if (key.includes('play')) return 'lucide:smartphone'
-  if (key.includes('itch')) return 'lucide:gamepad-2'
-  if (key.includes('youtube')) return 'lucide:youtube'
-  if (key.startsWith('x')) return 'lucide:at-sign'
-  if (key.includes('coffee')) return 'lucide:coffee'
-  return 'lucide:arrow-up-right'
+function socialIcon(label: string): string {
+  return SOCIAL_ICON_MAP[label.toLowerCase()] || 'lucide:globe'
 }
 </script>
 
 <template>
   <div>
-    <!-- 1. Hero & Hakkımda -->
+    <!-- 1. Hero & About -->
     <section class="border-b border-border bg-canvas py-20 md:py-28">
       <div class="editorial-container">
         <div class="max-w-3xl">
           <p class="eyebrow">
-            {{ profile?.location || 'İzmir, Türkiye' }} · {{ profile?.graduationStatus || 'Ege Üniversitesi Fizik' }}
+            {{ profile?.location || 'Izmir, Turkey' }} · {{ profile?.graduationStatus || 'Ege University Physics' }}
           </p>
 
           <h1 class="mt-5 text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl md:text-[3.5rem] md:leading-[1.06]">
@@ -120,11 +129,11 @@ function socialIcon(label: string) {
 
           <div class="mt-9 flex flex-wrap items-center gap-3">
             <NuxtLink to="/projects" class="btn-primary">
-              Projeleri İncele
+              Browse Projects
               <Icon name="lucide:arrow-right" class="h-4 w-4" />
             </NuxtLink>
             <NuxtLink to="/contact" class="btn-secondary">
-              İletişime Geç
+              Get in Touch
             </NuxtLink>
           </div>
         </div>
@@ -144,18 +153,18 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 2. İş Deneyimleri -->
+    <!-- 2. Experience -->
     <section id="experience" class="border-b border-border bg-subtle py-20 md:py-24">
       <div class="editorial-container">
         <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <p class="eyebrow">Kariyer</p>
+            <p class="eyebrow">Career</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-              İş Deneyimleri
+              Experience
             </h2>
           </div>
           <p class="text-sm text-muted">
-            Kronolojik sıralı güncel ve tamamlanmış roller
+            Current and completed roles in chronological order
           </p>
         </div>
 
@@ -175,7 +184,7 @@ function socialIcon(label: string) {
                     v-if="exp.current"
                     class="inline-flex items-center rounded-full border border-action/15 bg-action px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-white"
                   >
-                    Devam ediyor
+                    Current
                   </span>
                 </div>
                 <p class="mt-1 text-sm font-medium text-secondary">
@@ -219,18 +228,18 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 3. Tek Akademik Çalışma Spotlight -->
+    <!-- 3. Academic Publication Spotlight -->
     <section v-if="academicPaper" id="academic" class="border-b border-border bg-canvas py-20 md:py-24">
       <div class="editorial-container">
         <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <p class="eyebrow">Araştırma & Yayın</p>
+            <p class="eyebrow">Research & Publication</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-              Akademik Çalışmam
+              Academic Work
             </h2>
           </div>
           <p class="text-sm text-muted">
-            Uluslararası hakemli dergi yayını
+            International peer-reviewed journal article
           </p>
         </div>
 
@@ -268,7 +277,7 @@ function socialIcon(label: string) {
 
           <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-border pt-6">
             <NuxtLink :to="academicPaper.path" class="btn-primary">
-              Çalışma Detayı
+              Read Summary
               <Icon name="lucide:arrow-right" class="h-4 w-4" />
             </NuxtLink>
             <a
@@ -277,13 +286,13 @@ function socialIcon(label: string) {
               rel="noopener noreferrer"
               class="btn-secondary"
             >
-              MDPI'da Oku
+              Read on MDPI
               <Icon name="lucide:external-link" class="h-3.5 w-3.5" />
             </a>
             <button
               type="button"
               class="btn-secondary font-mono text-xs"
-              @click="copyText(academicPaper.doi, 'DOI')"
+              @click="copy(academicPaper.doi, 'DOI')"
             >
               <Icon name="lucide:copy" class="h-3.5 w-3.5" />
               DOI: {{ academicPaper.doi }}
@@ -293,15 +302,15 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 4. Eğitim & 5. Sertifikalar / Ödüller -->
+    <!-- 4. Education & 5. Certificates / Awards -->
     <section id="education" class="border-b border-border bg-subtle py-20 md:py-24">
       <div class="editorial-container">
         <div class="grid gap-12 lg:grid-cols-12">
-          <!-- Eğitim -->
+          <!-- Education -->
           <div class="lg:col-span-5">
-            <p class="eyebrow">Akademik Altyapı</p>
+            <p class="eyebrow">Academic Background</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink">
-              Eğitim Geçmişi
+              Education
             </h2>
 
             <div class="mt-8 space-y-4">
@@ -332,11 +341,11 @@ function socialIcon(label: string) {
             </div>
           </div>
 
-          <!-- Sertifikalar & Ödüller -->
+          <!-- Certificates & Awards -->
           <div class="lg:col-span-7">
-            <p class="eyebrow">Başarılar & Programlar</p>
+            <p class="eyebrow">Achievements & Programs</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink">
-              Sertifikalar & Ödüller
+              Certificates & Awards
             </h2>
 
             <div class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -367,7 +376,7 @@ function socialIcon(label: string) {
                   rel="noopener noreferrer"
                   class="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-ink hover:underline"
                 >
-                  Doğrula
+                  Verify
                   <Icon name="lucide:external-link" class="h-3 w-3" />
                 </a>
               </article>
@@ -377,12 +386,12 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 6. Teknik Yığın -->
+    <!-- 6. Tech Stack -->
     <section id="skills" class="border-b border-border bg-canvas py-20 md:py-24">
       <div class="editorial-container">
-        <p class="eyebrow">Yetkinlikler</p>
+        <p class="eyebrow">Capabilities</p>
         <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-          Teknik Yığın
+          Tech Stack
         </h2>
 
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -411,18 +420,18 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 7. Öne Çıkan Projeler -->
+    <!-- 7. Featured Projects -->
     <section id="projects-preview" class="border-b border-border bg-subtle py-20 md:py-24">
       <div class="editorial-container">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="eyebrow">Seçili Çalışmalar</p>
+            <p class="eyebrow">Selected Work</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-              Öne Çıkan Projeler
+              Featured Projects
             </h2>
           </div>
           <NuxtLink to="/projects" class="btn-secondary shrink-0">
-            Tüm Projeleri Gör ({{ allProjects?.length || 0 }})
+            View All Projects ({{ projectCount || 0 }})
             <Icon name="lucide:arrow-right" class="h-4 w-4" />
           </NuxtLink>
         </div>
@@ -471,14 +480,14 @@ function socialIcon(label: string) {
       </div>
     </section>
 
-    <!-- 8. Referans & Sosyal Linkler -->
+    <!-- 8. Links & Profiles -->
     <section id="links" class="bg-canvas py-20 md:py-24">
       <div class="editorial-container">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="eyebrow">Bağlantılar</p>
+            <p class="eyebrow">Profiles</p>
             <h2 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-              Referans ve Sosyal Linkler
+              Links & References
             </h2>
           </div>
 
@@ -486,7 +495,7 @@ function socialIcon(label: string) {
             v-if="profile?.email"
             type="button"
             class="btn-primary font-mono text-xs"
-            @click="copyText(profile.email, 'E-posta adresi')"
+            @click="copy(profile.email, 'Email address')"
           >
             <Icon name="lucide:mail" class="h-4 w-4" />
             {{ profile.email }}

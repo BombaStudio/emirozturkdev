@@ -1,17 +1,17 @@
 company: Fizy Game
 role: Game Developer
-employmentType: Yarı zamanlı
-workModel: Hibrit
-location: Bornova, İzmir
-startDate: Ekim 2024
-endDate: Günümüz
+employmentType: Part-time
+workModel: Hybrid
+location: Bornova, Izmir
+startDate: Oct 2024
+endDate: Present
 current: true
 order: 2
-summary: Ticari oyun projelerinde çok oyunculu (multiplayer) sistemler, oynanış mekanikleri, oyun mimarisi ve performans optimizasyonu geliştirme.
+summary: Building multiplayer systems, gameplay mechanics, game architecture, and performance optimizations for commercial game projects.
 highlights:
-  - Ticari oyun projelerinde gerçek zamanlı çok oyunculu (multiplayer) sistemlerin geliştirilmesi.
-  - Çekirdek oynanış mekanikleri ve sürdürülebilir oyun mimarisi tasarımı.
-  - Mobil ve masaüstü hedef platformlarda kare hızı ve bellek optimizasyonları.
+  - Developing real-time multiplayer systems for commercial game titles.
+  - Designing core gameplay mechanics and maintainable game architecture.
+  - Optimizing frame rate and memory usage across mobile and desktop targets.
 technologies:
   - Gaming Industry
   - Multiplayer Games

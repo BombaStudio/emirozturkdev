@@ -1,14 +1,14 @@
-institution: Ege Üniversitesi
-faculty: Fen Fakültesi
-degree: Fizik (Lisans)
+institution: Ege University
+faculty: Faculty of Science
+degree: Physics (B.Sc.)
 period: 2021 – 2026
-location: İzmir, Türkiye
-status: Lisans · 2021–2026
+location: Izmir, Turkey
+status: B.Sc. · 2021–2026
 order: 1
-description: Hesaplamalı fizik, atomistik moleküler dinamik simülasyonları (GROMACS, TÜBİTAK TRUBA HPC) ve TÜBİTAK 2209-A öğrenci araştırma projesi deneyimi.
+description: Focused on computational physics, atomistic molecular dynamics simulations (GROMACS, TÜBİTAK TRUBA HPC), and TÜBİTAK 2209-A undergraduate research.
 focusAreas:
-  - Hesaplamalı Fizik
-  - Moleküler Dinamik Simülasyonları
+  - Computational Physics
+  - Molecular Dynamics Simulations
   - GROMACS 5.0.2
   - TÜBİTAK TRUBA HPC
   - TÜBİTAK 2209-A

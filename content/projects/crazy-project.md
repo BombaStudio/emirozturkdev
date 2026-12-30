@@ -1,10 +1,10 @@
 ---
 title: "Crazy Project"
-subtitle: "2021 Jam için geliştirilen erken dönem bağımsız oyun"
+subtitle: "Early indie game created for 2021 Jam"
 date: "2021-06"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
   - "Game Jam & Hackathon"
 featured: false
 techStack:
@@ -13,9 +13,9 @@ techStack:
 monogram: "CP"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 Jam kapsamında geliştirilen erken dönem bağımsız oyun."
+summary: "Early independent game developed for the 2021 Jam."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Crazy Project**, 2021 Jam kapsamında geliştirilip itch.io üzerinde yayınlanan erken dönem jam oyunudur.
+**Crazy Project** is an early jam game developed for the 2021 Jam and published on itch.io.

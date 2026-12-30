@@ -1,10 +1,10 @@
 ---
 title: "Blind Rabbit"
-subtitle: "Erken dönem itch.io bağımsız oyunu"
+subtitle: "Early itch.io indie game"
 date: "2021-07"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
 techStack:
   - "Indie Game"
@@ -12,9 +12,9 @@ techStack:
 monogram: "BR"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 erken dönem itch.io kataloğunda yayınlanan bağımsız oyun."
+summary: "Independent game published on itch.io as part of the 2021 early catalog."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Blind Rabbit**, 2021 yılında itch.io üzerinde yayınlanan erken dönem bağımsız oyun çalışmalarımdan biridir.
+**Blind Rabbit** is an early independent game released on itch.io in 2021.

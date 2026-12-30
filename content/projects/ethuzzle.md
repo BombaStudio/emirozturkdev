@@ -1,13 +1,13 @@
 ---
 title: "Ethuzzle"
-subtitle: "ETHIstanbul 2025 için 64 parçalı NFT mozaik bulmaca dApp"
+subtitle: "64-piece NFT mosaic puzzle dApp built for ETHIstanbul 2025"
 date: "2025-09"
 year: 2025
 categories:
   - "Web3 & Blockchain"
   - "Game Jam & Hackathon"
 featured: true
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Solidity"
   - "Ethereum Sepolia"
@@ -18,15 +18,15 @@ monogram: "EZ"
 links:
   github: "https://github.com/BombaStudio/ethuzzle"
   jam: "https://taikai.network/en/ethistanbul/hackathons/ethistanbul-2025/projects/cmf8mng5601bdpo3luqyr66nf/juries"
-summary: "ETHIstanbul 2025 (Rami Kütüphanesi) için Solidity ve Ethereum Sepolia (euzZ akıllı sözleşmesi) ile geliştirilen 64 parçalı NFT mozaik bulmaca dApp."
+summary: "A 64-piece NFT mosaic puzzle dApp developed for ETHIstanbul 2025 (Rami Library) using Solidity and Ethereum Sepolia (euzZ smart contract)."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Ethuzzle**, ETHIstanbul 2025 (Rami Kütüphanesi) hackathonu için geliştirilen 64 parçalı bir NFT mozaik bulmaca dApp projesidir.
+**Ethuzzle** is a 64-piece NFT mosaic puzzle dApp created for ETHIstanbul 2025 at Rami Library.
 
-## Teknik Detaylar
+## Technical Details
 
-- Solidity ile yazılmış `euzZ` akıllı sözleşmesi
-- Ethereum Sepolia test ağı üzerinde dağıtım
-- Kolektif parça toplama ve mozaik tamamlama kurgusu
+- `euzZ` smart contract written in Solidity
+- Deployed on the Ethereum Sepolia testnet
+- Collaborative piece-collecting and mosaic completion gameplay

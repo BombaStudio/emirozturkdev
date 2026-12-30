@@ -5,12 +5,18 @@ const route = useRoute()
 const scrolled = ref(false)
 const mobileOpen = ref(false)
 
+let ticking = false
 function updateScroll() {
-  scrolled.value = window.scrollY > 10
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(() => {
+    scrolled.value = window.scrollY > 10
+    ticking = false
+  })
 }
 
 onMounted(() => {
-  updateScroll()
+  scrolled.value = window.scrollY > 10
   window.addEventListener('scroll', updateScroll, { passive: true })
 })
 
@@ -19,7 +25,7 @@ onBeforeUnmount(() => {
 })
 
 watch(
-  () => route.fullPath,
+  () => route.path,
   () => {
     mobileOpen.value = false
   },
@@ -45,7 +51,7 @@ function isActive(to: string) {
       </NuxtLink>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Ana navigasyon" class="hidden md:flex items-center gap-1">
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
         <NuxtLink
           v-for="item in appConfig.navigation"
           :key="item.to"
@@ -64,9 +70,9 @@ function isActive(to: string) {
       <!-- Mobile Menu Trigger -->
       <button
         type="button"
-        class="inline-flex md:hidden items-center justify-center rounded-[10px] border border-border bg-canvas p-2 text-ink pressable hover:bg-surface"
+        class="inline-flex md:hidden items-center justify-center rounded-control border border-border bg-canvas p-2 text-ink pressable hover:bg-surface"
         :aria-expanded="mobileOpen"
-        aria-label="Menüyü aç"
+        aria-label="Open menu"
         @click="mobileOpen = true"
       >
         <Icon name="lucide:menu" class="h-5 w-5" />
@@ -90,7 +96,7 @@ function isActive(to: string) {
         />
       </Transition>
       <Transition
-        enter-active-class="transition duration-250 ease-apple-out"
+        enter-active-class="transition duration-200 ease-apple-out"
         enter-from-class="translate-x-full"
         enter-to-class="translate-x-0"
         leave-active-class="transition duration-200 ease-apple"
@@ -101,7 +107,7 @@ function isActive(to: string) {
           v-if="mobileOpen"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobil navigasyon"
+          aria-label="Mobile navigation"
           class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col border-l border-border bg-canvas p-6 shadow-lifted md:hidden"
         >
           <div class="flex items-center justify-between border-b border-border pb-4">
@@ -110,20 +116,20 @@ function isActive(to: string) {
             </span>
             <button
               type="button"
-              class="rounded-[10px] border border-border p-1.5 text-secondary pressable hover:bg-surface hover:text-ink"
-              aria-label="Menüyü kapat"
+              class="rounded-control border border-border p-1.5 text-secondary pressable hover:bg-surface hover:text-ink"
+              aria-label="Close menu"
               @click="mobileOpen = false"
             >
               <Icon name="lucide:x" class="h-4 w-4" />
             </button>
           </div>
 
-          <nav class="mt-6 flex flex-col gap-1.5" aria-label="Mobil menü bağlantıları">
+          <nav class="mt-6 flex flex-col gap-1.5" aria-label="Mobile menu links">
             <NuxtLink
               v-for="item in appConfig.navigation"
               :key="item.to"
               :to="item.to"
-              class="flex items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium pressable"
+              class="flex items-center justify-between rounded-control px-3.5 py-2.5 text-sm font-medium pressable"
               :class="
                 isActive(item.to)
                   ? 'bg-action text-white'
@@ -136,7 +142,7 @@ function isActive(to: string) {
           </nav>
 
           <div class="mt-auto border-t border-border pt-4">
-            <p class="eyebrow">Konum</p>
+            <p class="eyebrow">Location</p>
             <p class="mt-1 text-sm text-secondary">{{ appConfig.site.location }}</p>
           </div>
         </aside>

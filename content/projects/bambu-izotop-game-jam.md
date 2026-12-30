@@ -1,20 +1,20 @@
 ---
 title: "BAMBU İzotop Game Jam"
-subtitle: "Seferihisar'da düzenlenen game jam katılımı ve prototipi"
+subtitle: "Game jam participation and prototype in Seferihisar"
 date: "2025-09"
 year: 2025
 categories:
   - "Game Jam & Hackathon"
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Game Jam"
-  - "Prototipleme"
+  - "Prototyping"
 monogram: "BI"
-summary: "Seferihisar'da düzenlenen game jam katılımı ve prototipi."
+summary: "Game jam participation and prototype developed in Seferihisar."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Seferihisar'da gerçekleştirilen **BAMBU İzotop Game Jam** etkinliği kapsamında üretilen oyun prototipidir.
+A playable prototype produced during the **BAMBU İzotop Game Jam** held in Seferihisar.

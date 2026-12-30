@@ -1,12 +1,12 @@
 ---
 title: "Köpek Vitrini"
-subtitle: "React, TypeScript, PHP ve MySQL ile ilan ve pazar yeri web platformu"
+subtitle: "Classifieds and marketplace web platform built with React, TypeScript, PHP & MySQL"
 date: "2025-07"
 year: 2025
 categories:
   - "Web & Full-Stack"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "React"
   - "TypeScript"
@@ -15,9 +15,9 @@ techStack:
 monogram: "KV"
 links:
   live: "https://kopekvitrini.com.tr"
-summary: "React, TypeScript, PHP ve MySQL ile geliştirilen ilan ve pazar yeri web platformu (kopekvitrini.com.tr)."
+summary: "A listings and marketplace web platform built with React, TypeScript, PHP, and MySQL (kopekvitrini.com.tr)."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Köpek Vitrini**, React ve TypeScript ön yüzü ile PHP/MySQL arka ucunu birleştiren bir ilan ve pazar yeri web platformudur.
+**Köpek Vitrini** pairs a React and TypeScript frontend with a PHP/MySQL backend to deliver a listings and marketplace web platform.

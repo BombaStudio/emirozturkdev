@@ -75,10 +75,10 @@ if (!rustMatches.some((p) => p.slug === 'talu-engine')) {
 }
 
 const jamCount = projects.filter((p) => p.categories.includes('Game Jam & Hackathon')).length
-const gameCount = projects.filter((p) => p.categories.includes('Oyun & Motor')).length
+const gameCount = projects.filter((p) => p.categories.includes('Games & Engine')).length
 const featuredCount = projects.filter((p) => p.featured).length
 
 console.log(`PASS: ${projects.length} projects validated`)
 console.log(`Top 3 chronological: ${top3.join(' -> ')}`)
-console.log(`Counts -> Oyun & Motor: ${gameCount}, Game Jam & Hackathon: ${jamCount}, Featured: ${featuredCount}`)
+console.log(`Counts -> Games & Engine: ${gameCount}, Game Jam & Hackathon: ${jamCount}, Featured: ${featuredCount}`)
 console.log('Negative checks passed (no Midnight Overdrive, Water Bug, Life Socks, codingyourpain.itch.io)')

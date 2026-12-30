@@ -1,13 +1,13 @@
 ---
 title: "WhaleWhisper"
-subtitle: "Web3 DeFi balina hareketlerini AI ajanlarıyla analiz eden uygulama"
+subtitle: "Web3 DeFi whale-tracking app powered by AI agents"
 date: "2026-05"
 year: 2026
 categories:
   - "Web3 & Blockchain"
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: true
-status: "Açık Kaynak"
+status: "Open Source"
 techStack:
   - "TypeScript"
   - "Web3"
@@ -16,9 +16,9 @@ techStack:
 monogram: "WW"
 links:
   github: "https://github.com/BombaStudio/whalewhisper"
-summary: "TypeScript, Web3 DeFi ve AI ajanları kullanarak balina hareketlerini analiz eden ve portfolyo önerileri sunan uygulama."
+summary: "A TypeScript Web3 DeFi app using AI agents to analyze whale wallet movements and generate portfolio insights."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**WhaleWhisper**, zincir üstü (on-chain) büyük cüzdan hareketlerini yapay zekâ ajanlarıyla analiz ederek anlaşılır özetler ve portfolyo içgörüleri üreten bir Web3 uygulamasıdır.
+**WhaleWhisper** analyzes large on-chain wallet movements with AI agents to produce digestible summaries and portfolio recommendations.

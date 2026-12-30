@@ -1,12 +1,12 @@
 ---
 title: "BrainHeal"
-subtitle: "%100 çevrimdışı, gizlilik ve odaklanma odaklı günlük Android uygulaması"
+subtitle: "100% offline privacy- and focus-oriented daily Android app"
 date: "2026-06"
 year: 2026
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: true
-status: "Açık Kaynak"
+status: "Open Source"
 techStack:
   - "Kotlin"
   - "Jetpack Compose"
@@ -15,14 +15,14 @@ techStack:
 monogram: "BH"
 links:
   github: "https://github.com/BombaStudio/BrainHeal"
-summary: "Kotlin, Jetpack Compose & Room ile geliştirilen %100 çevrimdışı, gizlilik ve odaklanma odaklı günlük yardımcı Android uygulaması."
+summary: "A 100% offline, privacy- and focus-first daily companion Android app built with Kotlin, Jetpack Compose & Room."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**BrainHeal**, kullanıcı verilerini cihaz dışına çıkarmadan %100 çevrimdışı çalışan, odaklanma ve günlük rutin takibine yardımcı bir Android uygulamasıdır.
+**BrainHeal** is a 100% offline Android companion app focused on focus and daily routine tracking without ever sending user data off-device.
 
-## Mimari
+## Architecture
 
-- Kotlin ve Jetpack Compose ile modern deklaratif arayüz
-- Room veritabanı ile tamamen yerel veri saklama
+- Modern declarative UI with Kotlin and Jetpack Compose
+- Fully local persistence using Room database

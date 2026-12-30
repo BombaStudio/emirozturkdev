@@ -1,12 +1,12 @@
 ---
 title: "Christmas Robbers"
-subtitle: "El çizimi defter kağıdı estetiğiyle 2D yılbaşı temalı arcade tarayıcı oyunu"
+subtitle: "2D holiday-themed arcade browser game with hand-drawn notebook aesthetics"
 date: "2026-12-27"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: true
-status: "Yayında"
+status: "Live"
 techStack:
   - "HTML5"
   - "TypeScript"
@@ -16,15 +16,15 @@ techStack:
 monogram: "CR"
 links:
   live: "https://playgama.ai/play/j46njw722g6vcm"
-summary: "El çizimi defter kağıdı arka planları ve pastel sanat diliyle geliştirilen 2D yılbaşı temalı arcade tarayıcı oyunu. Playgama'da yayında."
+summary: "A 2D holiday-themed arcade browser game featuring hand-drawn notebook paper backgrounds and a pastel art direction. Live on Playgama."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Christmas Robbers**, el çizimi defter kağıdı arka planları ve yumuşak pastel sanat diliyle tasarlanmış 2D yılbaşı temalı bir arcade tarayıcı oyunudur.
+**Christmas Robbers** is a 2D holiday-themed arcade browser game crafted with hand-drawn notebook paper backgrounds and a soft pastel art direction.
 
-## Öne Çıkanlar
+## Highlights
 
-- Özgün el çizimi defter dokusu ve pastel renk paleti
-- Kısa oyun seanslarına uygun hızlı arcade döngüsü
-- Playgama üzerinde tarayıcıdan kurulumsuz erişim
+- Original hand-drawn notebook texture and pastel palette
+- Brisk arcade game loop tailored for short play sessions
+- Zero-install browser access on Playgama

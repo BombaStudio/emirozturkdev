@@ -1,12 +1,12 @@
 ---
 title: "Overdrive"
-subtitle: "PC ve mobil tarayıcılarda oynanabilen 3D arcade yarış ve aksiyon WebGL oyunu"
+subtitle: "3D arcade racing and action WebGL game playable on desktop and mobile browsers"
 date: "2026-12-29"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: true
-status: "Yayında"
+status: "Live"
 techStack:
   - "Three.js"
   - "Vite"
@@ -16,15 +16,15 @@ techStack:
 monogram: "OD"
 links:
   live: "https://playgama.ai/play/owlrw2lhdywzkc"
-summary: "Three.js, Vite, TypeScript ve Kenney 3D assetleriyle geliştirilen, PC ve mobil tarayıcılarda oynanabilen 3D arcade yarış ve aksiyon WebGL oyunu. Playgama'da yayında."
+summary: "A 3D arcade racing and action WebGL game built with Three.js, Vite, TypeScript, and Kenney 3D assets, playable on desktop and mobile browsers. Live on Playgama."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Overdrive**, Three.js, Vite ve TypeScript teknolojileriyle geliştirilen, hem masaüstü hem de mobil tarayıcılarda akıcı performans sunan 3D arcade yarış ve aksiyon WebGL oyunudur.
+**Overdrive** is a 3D arcade racing and action WebGL game built with Three.js, Vite, and TypeScript for smooth performance across both desktop and mobile browsers.
 
-## Teknik Özellikler
+## Technical Highlights
 
-- Kenney 3D asset setleriyle optimize edilmiş düşük poligonlu sahne mimarisi
-- Masaüstü klavye ve mobil dokunmatik kontrolleri destekleyen duyarlı girdi katmanı
-- Playgama portalı üzerinde anında oynanabilir WebGL dağıtımı
+- Optimized low-poly scene architecture using Kenney 3D asset packs
+- Responsive input layer supporting desktop keyboard and mobile touch controls
+- Instant-play WebGL distribution published on Playgama

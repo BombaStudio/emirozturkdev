@@ -1,12 +1,12 @@
 ---
 title: "Talu Engine"
-subtitle: "Rust ile geliştirilen, WolfLang betik dili destekli modüler 2D oyun motoru"
+subtitle: "Modular 2D game engine written in Rust with WolfLang scripting"
 date: "2026-01"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: true
-status: "Açık Kaynak (7★)"
+status: "Open Source (7★)"
 techStack:
   - "Rust"
   - "WolfLang"
@@ -15,15 +15,15 @@ techStack:
 monogram: "TE"
 links:
   github: "https://github.com/ShinyVoid/Talu"
-summary: "Rust ile geliştirilen, WolfLang betik dili destekli, yerleşik fizik ve gerçek zamanlı hata yönetimine sahip yüksek performanslı modüler 2D oyun motoru (7★)."
+summary: "A high-performance, modular 2D game engine built in Rust featuring WolfLang scripting support, built-in physics, and real-time error handling (7★)."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Talu Engine**, Rust programlama dili ile sıfırdan geliştirilen yüksek performanslı, modüler bir 2D oyun motorudur.
+**Talu Engine** is a high-performance, modular 2D game engine engineered from scratch in Rust.
 
-## Mimari Özellikler
+## Architecture
 
-- **WolfLang** betik dili desteği
-- Yerleşik 2D fizik alt sistemi
-- Gerçek zamanlı hata yönetimi ve güvenli bellek modeli
+- **WolfLang** scripting language support
+- Built-in 2D physics subsystem
+- Real-time error handling and memory-safe design

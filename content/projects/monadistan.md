@@ -1,13 +1,13 @@
 ---
 title: "Monadistan"
-subtitle: "Monad Blitz İzmir (DEPARK) hackathon projesi"
+subtitle: "Monad Blitz Izmir (DEPARK) hackathon project"
 date: "2026-03"
 year: 2026
 categories:
   - "Web3 & Blockchain"
   - "Game Jam & Hackathon"
 featured: false
-status: "Açık Kaynak"
+status: "Open Source"
 techStack:
   - "TypeScript"
   - "Web3"
@@ -15,9 +15,9 @@ techStack:
 monogram: "MN"
 links:
   github: "https://github.com/BombaStudio/monadistan"
-summary: "TypeScript; Monad Blitz İzmir (DEPARK) hackathon projesi."
+summary: "TypeScript Web3 project built at the Monad Blitz Izmir (DEPARK) hackathon."
 ---
 
-## Proje Özeti
+## Project Overview
 
-DEPARK ev sahipliğinde düzenlenen **Monad Blitz İzmir** hackathonu kapsamında TypeScript ile geliştirilen Web3 projesidir.
+A TypeScript Web3 project developed for the **Monad Blitz Izmir** hackathon hosted at DEPARK.

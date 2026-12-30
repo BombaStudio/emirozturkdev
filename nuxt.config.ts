@@ -10,8 +10,6 @@ export default defineNuxtConfig({
     '@nuxt/icon',
   ],
 
-  css: ['~/assets/css/main.css'],
-
   fonts: {
     defaults: {
       weights: [400, 500, 600, 700],
@@ -19,7 +17,7 @@ export default defineNuxtConfig({
       subsets: ['latin', 'latin-ext'],
     },
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'Inter', provider: 'google' },
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500, 600] },
     ],
   },
@@ -64,23 +62,23 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'tr' },
+      htmlAttrs: { lang: 'en' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
-      title: 'Emir Öztürk — Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı',
+      title: 'Emir Öztürk — Full-Stack Web, Mobile & Game Developer · Physics Researcher',
       meta: [
         {
           name: 'description',
           content:
-            'Ege Üniversitesi Fizik Bölümü altyapısını full-stack web, mobil, yapay zekâ ve oyun geliştirme pratikleriyle birleştiren Emir Öztürk\'ün kişisel portfolyosu.',
+            'Portfolio of Emir Öztürk — combining a physics background at Ege University with full-stack web, mobile, AI, and game development.',
         },
         { name: 'theme-color', content: '#ffffff' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:locale', content: 'tr_TR' },
+        { property: 'og:locale', content: 'en_US' },
         { property: 'og:site_name', content: 'Emir Öztürk' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       ],
     },
   },

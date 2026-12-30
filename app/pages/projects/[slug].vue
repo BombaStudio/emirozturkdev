@@ -2,38 +2,43 @@
 const route = useRoute()
 const config = useRuntimeConfig()
 
-const { data: project } = await useAsyncData(`project-${route.path}`, () =>
-  queryCollection('projects').path(route.path).first(),
+const normalizedPath = route.path.replace(/\/+$/, '') || '/'
+const { data: project } = await useAsyncData(`project-${normalizedPath}`, () =>
+  queryCollection('projects').path(normalizedPath).first(),
 )
 
 if (!project.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Proje bulunamadı' })
+  throw createError({ statusCode: 404, statusMessage: 'Project not found' })
 }
 
-const siteUrl = computed(() => (config.public.siteUrl || 'https://emirozturkdev.vercel.app').replace(/\/$/, ''))
+const siteUrl = computed(() => normalizeSiteUrl(config.public.siteUrl))
 
 useSeoMeta({
   title: () => `${project.value?.title} — Emir Öztürk`,
   description: () => project.value?.summary || project.value?.subtitle || '',
   ogTitle: () => `${project.value?.title} — Emir Öztürk`,
   ogDescription: () => project.value?.summary || project.value?.subtitle || '',
-  ogUrl: () => `${siteUrl.value}${route.path}`,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl.value}${route.path}` }],
+  ogUrl: () => `${siteUrl.value}${normalizedPath}`,
 })
 
 const actionLinks = computed(() => {
   const links = project.value?.links
   if (!links) return []
-  const items: Array<{ label: string; url: string; icon: string; primary?: boolean }> = []
-  if (links.live) items.push({ label: 'Canlı / Oyna', url: links.live, icon: 'lucide:external-link', primary: true })
-  if (links.store) items.push({ label: 'Google Play', url: links.store, icon: 'lucide:smartphone', primary: !links.live })
-  if (links.github) items.push({ label: 'GitHub', url: links.github, icon: 'lucide:github', primary: items.length === 0 })
-  if (links.jam) items.push({ label: 'Game Jam / Hackathon', url: links.jam, icon: 'lucide:trophy' })
-  if (links.other) items.push({ label: 'Bağlantı', url: links.other, icon: 'lucide:link' })
-  return items
+  const defs = [
+    { url: links.live, label: 'Live / Play', icon: 'lucide:external-link', canPrimary: true },
+    { url: links.store, label: 'Google Play', icon: 'lucide:smartphone', canPrimary: true },
+    { url: links.github, label: 'GitHub', icon: 'lucide:github', canPrimary: true },
+    { url: links.jam, label: 'Game Jam / Hackathon', icon: 'lucide:trophy', canPrimary: false },
+    { url: links.other, label: 'Link', icon: 'lucide:link', canPrimary: false },
+  ]
+  let assignedPrimary = false
+  return defs
+    .filter((item): item is typeof item & { url: string } => Boolean(item.url))
+    .map((item) => {
+      const primary = item.canPrimary && !assignedPrimary
+      if (primary) assignedPrimary = true
+      return { label: item.label, url: item.url, icon: item.icon, primary }
+    })
 })
 </script>
 
@@ -42,7 +47,7 @@ const actionLinks = computed(() => {
     <div class="editorial-container max-w-4xl">
       <NuxtLink to="/projects" class="btn-ghost -ml-3 mb-8 text-xs">
         <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
-        Tüm Projelere Dön
+        Back to Projects
       </NuxtLink>
 
       <!-- Header -->
@@ -95,7 +100,7 @@ const actionLinks = computed(() => {
 
       <!-- Tech Stack -->
       <section class="mt-10 border-y border-border py-6">
-        <p class="eyebrow">Teknoloji Yığını</p>
+        <p class="eyebrow">Tech Stack</p>
         <div class="mt-3 flex flex-wrap gap-2">
           <span v-for="tech in project.techStack" :key="tech" class="pill-tag">
             {{ tech }}
@@ -110,21 +115,3 @@ const actionLinks = computed(() => {
     </div>
   </article>
 </template>
-
-<style scoped>
-.prose-editorial :deep(h2) {
-  @apply mt-8 mb-3 text-xl font-semibold tracking-[-0.02em] text-ink;
-}
-.prose-editorial :deep(p) {
-  @apply mb-4 text-sm leading-[1.8] text-secondary;
-}
-.prose-editorial :deep(ul) {
-  @apply mb-5 list-disc space-y-2 pl-5 text-sm leading-[1.75] text-secondary;
-}
-.prose-editorial :deep(li strong) {
-  @apply font-semibold text-ink;
-}
-.prose-editorial :deep(code) {
-  @apply rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-xs text-ink;
-}
-</style>

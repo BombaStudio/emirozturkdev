@@ -1,12 +1,5 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
-
-export const PROJECT_CATEGORIES = [
-  'Web & Full-Stack',
-  'Oyun & Motor',
-  'Mobil & AI',
-  'Web3 & Blockchain',
-  'Game Jam & Hackathon',
-] as const
+import { PROJECT_CATEGORIES } from './shared/utils/categories'
 
 export default defineContentConfig({
   collections: {
@@ -33,7 +26,7 @@ export default defineContentConfig({
             label: z.string(),
             handle: z.string(),
             url: z.string().url(),
-            group: z.enum(['kod', 'akademik', 'oyun', 'sosyal']).default('sosyal'),
+            group: z.enum(['code', 'academic', 'games', 'social']).default('social'),
             note: z.string().optional(),
           }),
         ),
@@ -112,7 +105,7 @@ export default defineContentConfig({
         title: z.string(),
         issuer: z.string(),
         date: z.string(),
-        kind: z.enum(['Sertifika', 'Ödül', 'Kamp']),
+        kind: z.enum(['Certificate', 'Award', 'Camp']),
         order: z.number().int().default(0),
         verificationUrl: z.string().url().optional(),
         description: z.string(),

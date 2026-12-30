@@ -1,16 +1,16 @@
 name: Emir Öztürk
-title: Full-Stack Web, Mobil & Oyun Geliştirici · Fizik Araştırmacısı
-location: İzmir, Türkiye
-graduationStatus: Ege Üniversitesi Fizik Bölümü (Lisans, 2021–2026)
+title: Full-Stack Web, Mobile & Game Developer · Physics Researcher
+location: Izmir, Turkey
+graduationStatus: Ege University Physics (B.Sc., 2021–2026)
 email: emirozturk788@gmail.com
-heroLead: Ege Üniversitesi Fizik Bölümü altyapısını full-stack web, çapraz platform mobil, yapay zekâ entegrasyonları ve oyun geliştirme pratikleriyle birleştirerek üretim odaklı dijital ürünler geliştiriyorum.
+heroLead: Combining a physics foundation from Ege University with full-stack web, cross-platform mobile, AI integrations, and game development to build production-ready digital products.
 aboutParagraphs:
-  - Ege Üniversitesi Fizik Bölümü altyapısını tam yığın (full-stack) web, çapraz platform mobil, yapay zekâ entegrasyonları ve oyun geliştirme pratikleriyle birleştiren multidisipliner bir yazılım ve oyun geliştiricisiyim.
-  - Gündüzleri hesaplamalı fizik ve moleküler dinamik simülasyonları üzerine çalışırken, yazılım tarafında üretim odaklı web platformları, mobil uygulamalar, WebGL/bağımsız oyunlar ve yapay zekâ destekli araçlar geliştiriyorum.
-  - Bugüne kadar kurumsal web sistemlerinden Google Play ve Playgama gibi oyun portallarında yayınlanan ürünlere, uluslararası hakemli bir bilimsel makaleden (MDPI Applied Nano) Rust tabanlı özel bir 2D oyun motoruna kadar geniş bir yelpazede projeler ürettim.
+  - I am a multidisciplinary software and game developer combining a B.Sc. background in Physics at Ege University with full-stack web, cross-platform mobile, AI integration, and game development practices.
+  - While researching computational physics and molecular dynamics simulations by day, I build production web platforms, mobile apps, WebGL/indie games, and AI-powered developer tools.
+  - My work spans enterprise web systems, live apps and games on Google Play and Playgama, an international peer-reviewed paper (MDPI Applied Nano), and a custom 2D game engine written in Rust.
 techGroups:
   - name: Web & Backend
-    description: Üretim odaklı çok kiracılı web mimarileri ve API sistemleri
+    description: Production multi-tenant web architectures and API systems
     items:
       - Nuxt.js
       - Vue.js
@@ -23,8 +23,8 @@ techGroups:
       - Supabase
       - Firebase
       - Deno Edge Functions
-  - name: Oyun & Grafik
-    description: Ticari multiplayer projeler, WebGL ve özel oyun motoru geliştirme
+  - name: Games & Graphics
+    description: Commercial multiplayer projects, WebGL, and custom game engines
     items:
       - Unity
       - C#
@@ -35,15 +35,15 @@ techGroups:
       - Vite
       - WebGL
       - GDevelop
-  - name: Mobil & AI
-    description: Çapraz platform mobil uygulamalar ve ajan tabanlı otomasyon
+  - name: Mobile & AI
+    description: Cross-platform mobile applications and agentic workflows
     items:
       - React Native (Expo)
       - Flutter
       - Kotlin (Jetpack Compose, Room)
-      - LLM & MCP Ajan İş Akışları
-  - name: Web3 & Bilimsel Hesaplama
-    description: Akıllı sözleşmeler ve yüksek başarımlı moleküler dinamik simülasyonları
+      - LLM & MCP Agent Workflows
+  - name: Web3 & Scientific Computing
+    description: Smart contracts and high-performance molecular dynamics simulations
     items:
       - Solidity (Ethereum Sepolia)
       - GROMACS
@@ -55,50 +55,50 @@ socialLinks:
   - label: GitHub
     handle: '@BombaStudio'
     url: https://github.com/BombaStudio
-    group: kod
-    note: 60 repo · 151+ yıldız · Arctic Code Vault Contributor
+    group: code
+    note: 60 repos · 151+ stars · Arctic Code Vault Contributor
   - label: LinkedIn
     handle: emir-ozturk-dev
     url: https://linkedin.com/in/emir-ozturk-dev
-    group: sosyal
-    note: Profesyonel profil ve iş ağı
+    group: social
+    note: Professional profile and network
   - label: ORCID
     handle: 0009-0006-8181-7320
     url: https://orcid.org/0009-0006-8181-7320
-    group: akademik
-    note: Araştırmacı kimliği
+    group: academic
+    note: Researcher identifier
   - label: ResearchGate
     handle: Emir-Ozturk
     url: https://www.researchgate.net/scientific-contributions/Emir-Ozturk-2374053112
-    group: akademik
-    note: Akademik yayın profili
+    group: academic
+    note: Academic publication profile
   - label: Google Play Developer
     handle: Emir Öztürk
     url: https://play.google.com/store/apps/dev?id=9083417276421261563
-    group: oyun
-    note: Yayınlanan Android uygulamaları
+    group: games
+    note: Published Android apps
   - label: itch.io
     handle: giantprogrammer
     url: https://giantprogrammer.itch.io/
-    group: oyun
-    note: Bağımsız oyunlar ve game jam gönderimleri
+    group: games
+    note: Indie games and game jam entries
   - label: YouTube
     handle: '@codingyourpain'
     url: https://youtube.com/@codingyourpain
-    group: sosyal
-    note: Geliştirici içerikleri ve demolar
+    group: social
+    note: Devlogs and project demos
   - label: X (Twitter)
     handle: '@GiantProgrammer'
     url: https://x.com/GiantProgrammer
-    group: sosyal
-    note: Yazılım ve oyun geliştirme notları
+    group: social
+    note: Software and game development notes
   - label: Fiuby
     handle: '@giantprogrammer'
     url: https://fiuby.com/@giantprogrammer
-    group: oyun
-    note: Bağımsız Türkçe oyun kataloğu
+    group: games
+    note: Independent game catalog
   - label: Buy Me a Coffee
     handle: emirozturk
     url: https://buymeacoffee.com/emirozturk
-    group: sosyal
-    note: Açık kaynak ve bağımsız projelere destek
+    group: social
+    note: Support open-source and indie projects

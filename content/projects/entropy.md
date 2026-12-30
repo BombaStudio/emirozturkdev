@@ -1,22 +1,22 @@
 ---
 title: "Entropy"
-subtitle: "Görev, bütçe planlama ve takvim yönetimini birleştiren mobil üretkenlik uygulaması"
+subtitle: "Mobile productivity app unifying tasks, budget planning, and calendar"
 date: "2026-06"
 year: 2026
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: false
-status: "Aktif Geliştirme"
+status: "Active Development"
 techStack:
-  - "Mobil"
-  - "Üretkenlik"
-  - "Planlama"
+  - "Mobile"
+  - "Productivity"
+  - "Planning"
 monogram: "EN"
 links:
   github: "https://github.com/BombaStudio"
-summary: "Görev, bütçe planlama ve takvim yönetimini birleştiren minimalist mobil üretkenlik uygulaması (aktif geliştirme)."
+summary: "A minimalist mobile productivity app combining task management, budget planning, and scheduling (active development)."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Entropy**, günlük görev takibi, bütçe planlama ve takvim yönetimini tek bir sade arayüzde toplayan mobil üretkenlik uygulamasıdır.
+**Entropy** brings daily task tracking, budget planning, and calendar management together inside a single minimal mobile interface.

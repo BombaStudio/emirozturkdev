@@ -1,20 +1,20 @@
 ---
-title: "Vampire Survivors Klonu Prototipi"
-subtitle: "GDevelop ile geliştirilen arcade hayatta kalma oyunu prototipi"
+title: "Vampire Survivors Clone Prototype"
+subtitle: "Arcade survival game prototype built with GDevelop"
 date: "2026-05"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Prototip"
+status: "Prototype"
 techStack:
   - "GDevelop"
   - "Arcade"
   - "2D"
 monogram: "VS"
-summary: "GDevelop ile geliştirilen arcade hayatta kalma oyunu prototipi."
+summary: "An arcade survival game prototype developed in GDevelop."
 ---
 
-## Proje Özeti
+## Project Overview
 
-GDevelop motoruyla hızlı mekanik doğrulama amacıyla geliştirilen, dalga tabanlı arcade hayatta kalma oyunu prototipidir.
+A wave-based arcade survival game prototype built in GDevelop for rapid mechanics validation.

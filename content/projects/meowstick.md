@@ -1,30 +1,30 @@
 ---
 title: "Meowstick: Tarot & AI"
-subtitle: "İndie çizgi roman tarzı kedi illüstrasyonlu yapay zekâ destekli tarot uygulaması"
+subtitle: "AI-powered tarot app with indie comic-style cat illustrations"
 date: "2026-07"
 year: 2026
 categories:
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: true
-status: "Google Play'de Yayında"
+status: "Live on Google Play"
 techStack:
-  - "Mobil"
+  - "Mobile"
   - "AI"
   - "Google Play"
-  - "İllüstrasyon"
+  - "Illustration"
 coverImage: "/meowstick.png"
 monogram: "MS"
 links:
   store: "https://play.google.com/store/apps/details?id=com.emirozturk.meowstick&hl=tr"
-summary: "Google Play'de yayında olan, indie çizgi roman tarzı kedi illüstrasyonlu yapay zekâ destekli tarot uygulaması."
+summary: "An AI-powered tarot mobile app live on Google Play, featuring indie comic-style cat illustrations."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Meowstick: Tarot & AI**, bağımsız çizgi roman estetiğinde hazırlanmış kedi illüstrasyonlarıyla yapay zekâ destekli yorum deneyimini birleştiren ve Google Play'de yayınlanan bir mobil uygulamadır.
+**Meowstick: Tarot & AI** combines indie comic-style cat illustrations with AI-assisted tarot readings, published live on Google Play.
 
-## Öne Çıkanlar
+## Highlights
 
-- Google Play Store üzerinde canlı dağıtım
-- Yapay zekâ destekli kişiselleştirilmiş kart yorumları
-- Özgün illüstrasyon dili ve akıcı mobil arayüz
+- Live distribution on the Google Play Store
+- AI-powered personalized card interpretations
+- Original illustration style and smooth mobile interface

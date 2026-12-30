@@ -1,8 +1,8 @@
 # emirozturkdev
 
-Emir Öztürk'ün kişisel portfolyo sitesi. **Nuxt 4**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **@nuxt/content v3** ve self-hosted **Nuxt Studio** (`nuxt-studio`) ile geliştirilmiştir.
+Personal portfolio of Emir Öztürk. Built with **Nuxt 4**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **@nuxt/content v3**, and self-hosted **Nuxt Studio** (`nuxt-studio`).
 
-## Geliştirme Komutları
+## Development Commands
 
 ```bash
 pnpm install
@@ -12,32 +12,32 @@ pnpm build
 pnpm preview
 ```
 
-## İçerik Yönetimi (Nuxt Content v3 + Self-Hosted Nuxt Studio)
+## Content Management (Nuxt Content v3 + Self-Hosted Nuxt Studio)
 
-Tüm içerikler `content/` klasörü altında Zod doğrulamalı şemalarla (`content.config.ts`) tutulur:
+All content lives under `content/` with Zod-validated schemas defined in `content.config.ts`:
 
-- `content/profile.yml` — Kimlik, hakkımda, teknik yığın ve sosyal bağlantılar
-- `content/experience/*.yml` — İş deneyimleri
-- `content/academic/*.md` — Akademik yayın (*Applied Nano*, MDPI)
-- `content/education/*.yml` — Eğitim geçmişi
-- `content/certificates/*.yml` — Sertifikalar, ödüller ve kamplar
-- `content/projects/*.md` — Kronolojik proje kataloğu
+- `content/profile.yml` — Profile, bio, tech stack, and social links
+- `content/experience/*.yml` — Work experience entries
+- `content/academic/*.md` — Academic publication (*Applied Nano*, MDPI)
+- `content/education/*.yml` — Education history
+- `content/certificates/*.yml` — Certificates, awards, and camps
+- `content/projects/*.md` — Chronological project catalog
 
-Yerel geliştirme sırasında `/_studio` rotası veya `Cmd + .` kısayolu ile Nuxt Studio arayüzü açılabilir.
+During local development, Nuxt Studio can be opened via `/_studio` or `Cmd + .`.
 
-## Üretimde GitHub OAuth Kurulumu (3 Adım)
+## Production GitHub OAuth Setup (3 Steps)
 
-1. **GitHub OAuth App oluştur:** GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App* ekranında Authorization callback URL alanına şu adresi girin:
+1. **Create a GitHub OAuth App:** Go to GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App* and set the Authorization callback URL to:
    ```
    https://emirozturkdev.vercel.app/__nuxt_studio/auth/github
    ```
-2. **Vercel ortam değişkenlerini ekle:** Oluşan uygulama bilgilerini Vercel proje ayarlarına ekleyin (bkz. `.env.example`):
+2. **Add Vercel environment variables:** Configure the following variables in your Vercel project settings (see `.env.example`):
    - `STUDIO_GITHUB_CLIENT_ID`
    - `STUDIO_GITHUB_CLIENT_SECRET`
-   - `STUDIO_GITHUB_MODERATORS` (yetkili kullanıcı e-posta/listesi)
-3. **Yeniden dağıt (Redeploy):** Değişkenler kaydedildikten sonra yeni bir deployment tetikleyin ve `/_studio` adresinden GitHub ile giriş yapın.
+   - `STUDIO_GITHUB_MODERATORS`
+3. **Redeploy:** Trigger a new deployment and sign in with GitHub at `/_studio`.
 
-## Testler
+## Tests
 
 ```bash
 pnpm test:filter

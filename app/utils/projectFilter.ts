@@ -1,35 +1,27 @@
-export type ProjectCategory =
-  | 'Web & Full-Stack'
-  | 'Oyun & Motor'
-  | 'Mobil & AI'
-  | 'Web3 & Blockchain'
-  | 'Game Jam & Hackathon'
+import {
+  CATEGORY_OPTIONS,
+  PROJECT_CATEGORIES,
+  CATEGORY_ICON_MAP,
+  type ProjectCategory,
+} from '../../shared/utils/categories'
 
-export const CATEGORY_OPTIONS: Array<{ label: ProjectCategory; slug: string }> = [
-  { label: 'Web & Full-Stack', slug: 'web-full-stack' },
-  { label: 'Oyun & Motor', slug: 'oyun-motor' },
-  { label: 'Mobil & AI', slug: 'mobil-ai' },
-  { label: 'Web3 & Blockchain', slug: 'web3-blockchain' },
-  { label: 'Game Jam & Hackathon', slug: 'game-jam-hackathon' },
-]
+export { CATEGORY_OPTIONS, PROJECT_CATEGORIES, CATEGORY_ICON_MAP, type ProjectCategory }
+
+export type CategoryFilter = ProjectCategory | 'All'
 
 export function categoryToSlug(category: string): string {
   const match = CATEGORY_OPTIONS.find((item) => item.label === category)
-  if (match) return match.slug
-  return category
-    .toLowerCase()
-    .replaceAll('&', '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+  return match ? match.slug : 'all'
 }
 
-export function slugToCategory(slug: string | undefined): ProjectCategory | 'Tümü' {
-  if (!slug || slug === 'tumu' || slug === 'all') return 'Tümü'
-  const match = CATEGORY_OPTIONS.find((item) => item.slug === slug || item.label === slug)
-  return match ? match.label : 'Tümü'
+export function slugToCategory(slug: string | undefined): CategoryFilter {
+  if (!slug || slug === 'all') return 'All'
+  const match = CATEGORY_OPTIONS.find((item) => item.slug === slug)
+  return match ? match.label : 'All'
 }
 
 export interface FilterableProject {
+  id?: string
   path?: string
   title: string
   subtitle?: string
@@ -41,42 +33,51 @@ export interface FilterableProject {
   techStack: string[]
 }
 
+function toSortableDate(date: string): string {
+  return date.length === 7 ? `${date}-01` : date
+}
+
 export function sortProjectsChronologically<T extends FilterableProject>(items: T[]): T[] {
   return [...items].sort((a, b) => {
-    const da = a.date.length === 7 ? `${a.date}-01` : a.date
-    const db = b.date.length === 7 ? `${b.date}-01` : b.date
+    const da = toSortableDate(a.date)
+    const db = toSortableDate(b.date)
     if (db !== da) return db.localeCompare(da)
     if (Boolean(b.featured) !== Boolean(a.featured)) return b.featured ? 1 : -1
-    return a.title.localeCompare(b.title, 'tr')
+    return a.title.localeCompare(b.title, 'en')
   })
 }
 
+export function buildSearchHaystack(project: FilterableProject): string {
+  return [
+    project.title,
+    project.subtitle || '',
+    project.summary,
+    ...project.techStack,
+    ...project.categories,
+  ]
+    .join(' ')
+    .toLowerCase()
+}
+
 export function filterProjects<T extends FilterableProject>(
-  items: T[],
+  sortedItems: T[],
   options: {
-    category?: string
+    category?: CategoryFilter
     query?: string
     featuredOnly?: boolean
   },
+  haystacks?: Map<T, string>,
 ): T[] {
-  const category = options.category && options.category !== 'Tümü' ? options.category : null
+  const category = options.category && options.category !== 'All' ? options.category : null
   const query = (options.query || '').trim().toLowerCase()
   const featuredOnly = Boolean(options.featuredOnly)
 
-  return sortProjectsChronologically(items).filter((project) => {
+  return sortedItems.filter((project) => {
     if (featuredOnly && !project.featured) return false
     if (category && !project.categories.includes(category)) return false
     if (query) {
-      const haystack = [
-        project.title,
-        project.subtitle || '',
-        project.summary,
-        ...project.techStack,
-        ...project.categories,
-      ]
-        .join(' ')
-        .toLowerCase()
-      if (!haystack.includes(query)) return false
+      const text = haystacks?.get(project) ?? buildSearchHaystack(project)
+      if (!text.includes(query)) return false
     }
     return true
   })
@@ -85,9 +86,9 @@ export function filterProjects<T extends FilterableProject>(
 export function groupProjectsByYear<T extends FilterableProject>(items: T[]): Array<{ year: number; projects: T[] }> {
   const groups = new Map<number, T[]>()
   for (const item of items) {
-    const existing = groups.get(item.year) || []
-    existing.push(item)
-    groups.set(item.year, existing)
+    const existing = groups.get(item.year)
+    if (existing) existing.push(item)
+    else groups.set(item.year, [item])
   }
   return Array.from(groups.entries())
     .sort(([a], [b]) => b - a)
@@ -95,9 +96,14 @@ export function groupProjectsByYear<T extends FilterableProject>(items: T[]): Ar
 }
 
 export function countByCategory<T extends FilterableProject>(items: T[]): Record<string, number> {
-  const counts: Record<string, number> = { Tümü: items.length }
+  const counts: Record<string, number> = { All: items.length }
   for (const option of CATEGORY_OPTIONS) {
-    counts[option.label] = items.filter((p) => p.categories.includes(option.label)).length
+    counts[option.label] = 0
+  }
+  for (const item of items) {
+    for (const category of item.categories) {
+      if (category in counts) counts[category]! += 1
+    }
   }
   return counts
 }

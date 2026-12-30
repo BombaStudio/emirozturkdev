@@ -1,20 +1,20 @@
 ---
-title: "Laravel Rezervasyon Platformu"
-subtitle: "Kurumsal rezervasyon ve planlama yönetim sistemi"
+title: "Laravel Reservation Platform"
+subtitle: "Enterprise reservation and scheduling management system"
 date: "2026-01"
 year: 2026
 categories:
   - "Web & Full-Stack"
 featured: false
-status: "Aktif Geliştirme"
+status: "Active Development"
 techStack:
   - "Laravel"
   - "PHP"
   - "MySQL"
 monogram: "LR"
-summary: "Laravel tabanlı kurumsal rezervasyon yönetim sistemi (aktif geliştirme)."
+summary: "A Laravel-based corporate reservation management system (active development)."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Laravel ve MySQL altyapısı üzerinde geliştirilen, kurumsal süreçlere yönelik modüler rezervasyon yönetim sistemidir.
+A modular reservation management system built on Laravel and MySQL for business scheduling workflows.

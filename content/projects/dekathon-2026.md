@@ -1,20 +1,20 @@
 ---
-title: "DEKATHON 2026 Projesi"
-subtitle: "Ulaşım dekarbonizasyonu odaklı hackathon çözümü"
+title: "DEKATHON 2026 Project"
+subtitle: "Transportation decarbonization hackathon solution"
 date: "2026-10"
 year: 2026
 categories:
   - "Game Jam & Hackathon"
 featured: false
-status: "Tamamlandı"
+status: "Completed"
 techStack:
   - "Hackathon"
-  - "Prototipleme"
-  - "Sürdürülebilirlik"
+  - "Prototyping"
+  - "Sustainability"
 monogram: "DK"
-summary: "BAMBU Girişim Ofisi (Logistech Fuarı) ulaşım dekarbonizasyonu hackathonu çalışması."
+summary: "Hackathon entry developed for the BAMBU Entrepreneurship Office transportation decarbonization challenge at Logistech Fair."
 ---
 
-## Proje Özeti
+## Project Overview
 
-BAMBU Girişim Ofisi tarafından Logistech Fuarı kapsamında düzenlenen **DEKATHON 2026** ulaşım dekarbonizasyonu hackathonu için geliştirilen proje çalışmasıdır.
+Developed during the **DEKATHON 2026** transportation decarbonization hackathon hosted by BAMBU Entrepreneurship Office at Logistech Fair.

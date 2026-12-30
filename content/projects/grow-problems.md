@@ -1,12 +1,12 @@
 ---
 title: "Grow Problems"
-subtitle: "Itch.io üzerinde karanlık psikolojik gerilim visual novel oyunu"
+subtitle: "Dark psychological thriller visual novel on itch.io"
 date: "2026-06"
 year: 2026
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "HTML5"
   - "Visual Novel"
@@ -14,9 +14,9 @@ techStack:
 monogram: "GP"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "Itch.io üzerinde HTML5 karanlık psikolojik gerilim visual novel oyunu (\"Escape a debt trap in 3 mins\")."
+summary: "An HTML5 dark psychological thriller visual novel on itch.io (\"Escape a debt trap in 3 mins\")."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Grow Problems**, "Escape a debt trap in 3 mins" konseptiyle hazırlanan, kısa ama yoğun atmosferli karanlık psikolojik gerilim türünde bir HTML5 visual novel oyunudur.
+**Grow Problems** is a short, tense HTML5 dark psychological thriller visual novel built around the premise "Escape a debt trap in 3 mins."

@@ -1,21 +1,21 @@
 ---
-title: "Erasmus+ Yapay Zekâ Okuryazarlığı Projesi"
-subtitle: "Yapay zekâ okuryazarlığı odaklı eğitim ve web çalışması"
+title: "Erasmus+ AI Literacy Project"
+subtitle: "Educational web initiative focused on AI literacy"
 date: "2026-01"
 year: 2026
 categories:
   - "Web & Full-Stack"
-  - "Mobil & AI"
+  - "Mobile & AI"
 featured: false
-status: "Aktif"
+status: "Active"
 techStack:
   - "AI Literacy"
   - "Web"
-  - "Eğitim"
+  - "Education"
 monogram: "EA"
-summary: "Yapay zekâ okuryazarlığı odaklı eğitim ve web çalışması."
+summary: "An educational content and web platform project centered on artificial intelligence literacy."
 ---
 
-## Proje Özeti
+## Project Overview
 
-Erasmus+ kapsamında yapay zekâ okuryazarlığını artırmaya yönelik hazırlanan eğitim içeriği ve web tabanlı araç çalışmasıdır.
+An Erasmus+ initiative delivering educational material and web-based tools to strengthen AI literacy.

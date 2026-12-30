@@ -1,17 +1,27 @@
 <script setup lang="ts">
 const route = useRoute()
 const config = useRuntimeConfig()
-const { show: showToast } = useToast()
+const { copy } = useToast()
 
-const { data: paper } = await useAsyncData(`academic-${route.path}`, () =>
-  queryCollection('academic').path(route.path).first(),
+const normalizedPath = route.path.replace(/\/+$/, '') || '/'
+const { data: paper } = await useAsyncData(`academic-${normalizedPath}`, () =>
+  queryCollection('academic').path(normalizedPath).first(),
 )
 
 if (!paper.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Akademik çalışma bulunamadı' })
+  throw createError({ statusCode: 404, statusMessage: 'Academic work not found' })
 }
 
-const siteUrl = computed(() => (config.public.siteUrl || 'https://emirozturkdev.vercel.app').replace(/\/$/, ''))
+const siteUrl = computed(() => normalizeSiteUrl(config.public.siteUrl))
+
+const timelineDates = computed(() =>
+  [
+    paper.value?.receivedDate && `Received: ${paper.value.receivedDate}`,
+    paper.value?.acceptedDate && `Accepted: ${paper.value.acceptedDate}`,
+  ]
+    .filter(Boolean)
+    .join(' · '),
+)
 
 useSeoMeta({
   title: () => `${paper.value?.title} — Emir Öztürk`,
@@ -19,11 +29,10 @@ useSeoMeta({
   ogTitle: () => paper.value?.title || '',
   ogDescription: () => paper.value?.findingsSummary || '',
   ogType: 'article',
-  ogUrl: () => `${siteUrl.value}${route.path}`,
+  ogUrl: () => `${siteUrl.value}${normalizedPath}`,
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl.value}${route.path}` }],
   script: [
     {
       type: 'application/ld+json',
@@ -58,17 +67,6 @@ useHead({
     },
   ],
 })
-
-async function copyDoi() {
-  if (!paper.value?.doi) return
-  try {
-    await navigator.clipboard.writeText(paper.value.doi)
-    showToast('DOI kopyalandı')
-  }
-  catch {
-    showToast('DOI kopyalanamadı')
-  }
-}
 </script>
 
 <template>
@@ -76,13 +74,13 @@ async function copyDoi() {
     <div class="editorial-container max-w-4xl">
       <NuxtLink to="/#academic" class="btn-ghost -ml-3 mb-8 text-xs">
         <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
-        Ana Sayfaya Dön
+        Back to Home
       </NuxtLink>
 
       <!-- Editorial Header -->
       <header>
         <p class="eyebrow">
-          Akademik Yayın · Hakemli Makale
+          Academic Publication · Peer-Reviewed Article
         </p>
 
         <h1 class="mt-4 text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl sm:leading-[1.15]">
@@ -95,10 +93,8 @@ async function copyDoi() {
           <span> · {{ paper.publishedDate }}</span>
         </p>
 
-        <p v-if="paper.receivedDate || paper.acceptedDate" class="mt-1 font-mono text-xs text-muted">
-          <template v-if="paper.receivedDate">Alındı: {{ paper.receivedDate }}</template>
-          <template v-if="paper.receivedDate && paper.acceptedDate"> · </template>
-          <template v-if="paper.acceptedDate">Kabul: {{ paper.acceptedDate }}</template>
+        <p v-if="timelineDates" class="mt-1 font-mono text-xs text-muted">
+          {{ timelineDates }}
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -108,7 +104,7 @@ async function copyDoi() {
             rel="noopener noreferrer"
             class="btn-primary"
           >
-            MDPI'da Oku
+            Read on MDPI
             <Icon name="lucide:external-link" class="h-4 w-4" />
           </a>
           <a
@@ -123,7 +119,7 @@ async function copyDoi() {
           <button
             type="button"
             class="btn-secondary font-mono text-xs"
-            @click="copyDoi"
+            @click="copy(paper.doi, 'DOI')"
           >
             <Icon name="lucide:copy" class="h-3.5 w-3.5" />
             DOI: {{ paper.doi }}
@@ -133,7 +129,7 @@ async function copyDoi() {
 
       <!-- Authors -->
       <section class="mt-10 rounded-2xl border border-border bg-subtle p-6">
-        <p class="eyebrow">Yazarlar</p>
+        <p class="eyebrow">Authors</p>
         <div class="mt-4 grid gap-4 sm:grid-cols-3">
           <div
             v-for="author in paper.authors"
@@ -159,7 +155,7 @@ async function copyDoi() {
       <!-- Two-column Method & Findings -->
       <section class="mt-8 grid gap-5 md:grid-cols-2">
         <div class="card-tonal p-6">
-          <p class="eyebrow">Yöntem & Hesaplama Altyapısı</p>
+          <p class="eyebrow">Methods & Compute Infrastructure</p>
           <p class="mt-3 text-sm leading-[1.75] text-secondary">
             {{ paper.methodSummary }}
           </p>
@@ -171,7 +167,7 @@ async function copyDoi() {
         </div>
 
         <div class="card-tonal p-6">
-          <p class="eyebrow">Doğrulanmış Temel Bulgular</p>
+          <p class="eyebrow">Verified Key Findings</p>
           <ul class="mt-3 space-y-2.5 text-sm leading-[1.7] text-secondary">
             <li
               v-for="(finding, index) in paper.keyFindings"
@@ -192,25 +188,3 @@ async function copyDoi() {
     </div>
   </article>
 </template>
-
-<style scoped>
-.prose-editorial :deep(h2) {
-  @apply mt-8 mb-3 text-xl font-semibold tracking-[-0.02em] text-ink;
-}
-.prose-editorial :deep(p) {
-  @apply mb-4 text-sm leading-[1.8] text-secondary;
-}
-.prose-editorial :deep(ul),
-.prose-editorial :deep(ol) {
-  @apply mb-5 space-y-2 pl-5 text-sm leading-[1.75] text-secondary;
-}
-.prose-editorial :deep(ul) {
-  @apply list-disc;
-}
-.prose-editorial :deep(ol) {
-  @apply list-decimal;
-}
-.prose-editorial :deep(a) {
-  @apply font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-ink;
-}
-</style>

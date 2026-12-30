@@ -1,12 +1,12 @@
 ---
 title: "Cambaz"
-subtitle: "Programcı katkısıyla geliştirilen bağımsız oyun"
+subtitle: "Indie game with programming contribution"
 date: "2024-01"
 year: 2024
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
-status: "Yayında"
+status: "Live"
 techStack:
   - "Unity"
   - "C#"
@@ -14,9 +14,9 @@ techStack:
 monogram: "CB"
 links:
   live: "https://forceofwhat.itch.io/cambaz"
-summary: "Programcı katkısı (\"Code by giantprogrammer\") ile geliştirilen bağımsız oyun."
+summary: "An indie game developed with programming contribution (\"Code by giantprogrammer\")."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Cambaz**, programcı katkısıyla ("Code by giantprogrammer") geliştirilen bağımsız bir oyundur.
+**Cambaz** is an indie title featuring programming contributions credited as "Code by giantprogrammer."

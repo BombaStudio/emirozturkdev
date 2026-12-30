@@ -1,20 +1,20 @@
 ---
 title: "Shoot With Mr Monkey"
-subtitle: "Erken dönem itch.io aksiyon oyunu"
+subtitle: "Early itch.io action game"
 date: "2021-09"
 year: 2021
 categories:
-  - "Oyun & Motor"
+  - "Games & Engine"
 featured: false
 techStack:
-  - "Aksiyon"
+  - "Action"
   - "itch.io"
 monogram: "MM"
 links:
   live: "https://giantprogrammer.itch.io/"
-summary: "2021 erken dönem itch.io kataloğunda yayınlanan aksiyon oyunu."
+summary: "Action game published on itch.io in 2021."
 ---
 
-## Proje Özeti
+## Project Overview
 
-**Shoot With Mr Monkey**, 2021 yılında itch.io üzerinde yayınlanan aksiyon oyunudur.
+**Shoot With Mr Monkey** is an action game released on itch.io in 2021.
