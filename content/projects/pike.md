@@ -15,6 +15,7 @@ techStack:
 monogram: "PK"
 links:
   live: "https://giantprogrammer.itch.io/pike"
+  github: "https://github.com/BombaStudio/Pike"
 summary: "A Windows adventure/platformer game created for Jamination 6."
 ---
 

@@ -12,6 +12,7 @@ techStack:
 monogram: "OC"
 links:
   live: "https://giantprogrammer.itch.io/"
+  github: "https://github.com/BombaStudio/Only-Car"
 summary: "Early driving game prototype published on itch.io in 2021."
 ---
 

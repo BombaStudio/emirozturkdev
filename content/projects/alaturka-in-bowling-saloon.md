@@ -14,6 +14,7 @@ techStack:
 monogram: "AB"
 links:
   live: "https://giantprogrammer.itch.io/"
+  github: "https://github.com/BombaStudio/Alaturka-in-Bowling-Saloon"
 summary: "A comedic downloadable Windows game blending local humor with bowling mechanics."
 ---
 

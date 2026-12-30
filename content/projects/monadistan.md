@@ -14,6 +14,7 @@ techStack:
   - "Monad"
 monogram: "MN"
 links:
+  live: "https://monadistan.vercel.app/"
   github: "https://github.com/BombaStudio/monadistan"
 summary: "TypeScript Web3 project built at the Monad Blitz Izmir (DEPARK) hackathon."
 ---

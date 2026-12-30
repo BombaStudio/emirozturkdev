@@ -5,17 +5,21 @@ date: "2025-08"
 year: 2025
 categories:
   - "Web & Full-Stack"
-featured: false
+featured: true
 status: "Live"
 techStack:
   - "Laravel"
-  - "Tailwind CSS"
-  - "Vercel"
   - "PHP"
+  - "Tailwind CSS"
+  - "Blade"
+  - "Vercel"
 monogram: "AE"
-summary: "An on-duty pharmacy finder web app built with Laravel and Tailwind CSS and deployed on Vercel."
+links:
+  live: "https://acileczanebul.vercel.app/"
+  github: "https://github.com/BombaStudio/acileczanebul"
+summary: "An on-duty pharmacy finder web application built with Laravel and Tailwind CSS to help users quickly locate nearby emergency pharmacies late at night."
 ---
 
 ## Project Overview
 
-**Acil Eczane Bul** helps users quickly locate on-duty pharmacies, built with Laravel and Tailwind CSS and deployed on Vercel.
+**Acil Eczane Bul** helps users quickly locate on-duty pharmacies—especially late at night—built with **Laravel**, **Blade**, and **Tailwind CSS**, and deployed on Vercel.

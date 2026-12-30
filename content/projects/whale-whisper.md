@@ -15,6 +15,7 @@ techStack:
   - "AI Agents"
 monogram: "WW"
 links:
+  live: "https://whalewhisper.vercel.app"
   github: "https://github.com/BombaStudio/whalewhisper"
 summary: "A TypeScript Web3 DeFi app using AI agents to analyze whale wallet movements and generate portfolio insights."
 ---

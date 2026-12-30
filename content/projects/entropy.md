@@ -13,7 +13,7 @@ techStack:
   - "Planning"
 monogram: "EN"
 links:
-  github: "https://github.com/BombaStudio"
+  github: "https://github.com/BombaStudio/Entropy"
 summary: "A minimalist mobile productivity app combining task management, budget planning, and scheduling (active development)."
 ---
 
